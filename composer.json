@@ -12,14 +12,14 @@
 	],
 	"require": {
 		"php": ">=7.2.24",
-		"ernilambar/optioner": "^3",
-		"ernilambar/wp-admin-notice": "^2"
+		"ernilambar/optioner": "^3.1",
+		"ernilambar/wp-admin-notice": "^2.0"
 	},
 	"require-dev": {
 		"php-parallel-lint/php-parallel-lint": "^1.4",
-		"phpcompatibility/php-compatibility": "dev-develop#02835e45d27f5d0ed1642d5c8a5e8bfd2c7d7796",
-		"slevomat/coding-standard": "^8",
-		"wp-coding-standards/wpcs": "^3.2"
+		"phpcompatibility/php-compatibility": "10.0.0-alpha2",
+		"slevomat/coding-standard": "^8.15",
+		"wp-coding-standards/wpcs": "^3.4"
 	},
 	"minimum-stability": "dev",
 	"prefer-stable": true,
@@ -45,7 +45,7 @@
 			"@lint-php",
 			"@phpcs"
 		],
-		"lint-php": "@php ./vendor/bin/parallel-lint --colors --exclude .git --exclude vendor --exclude node_modules --exclude deploy .",
+		"lint-php": "@php ./vendor/bin/parallel-lint -p php --colors --exclude .git --exclude vendor --exclude node_modules --exclude deploy .",
 		"phpcs": "@php ./vendor/bin/phpcs --report-full --report-summary"
 	}
 }
