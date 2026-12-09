@@ -3,8 +3,8 @@
 Contributors: nilambar
 Donate link: https://www.nilambar.net/2013/12/ns-category-widget-wordpress-plugin.html
 Tags: category, listing, widget, sidebar, taxonomy
-Tested up to: 6.8
-Stable tag: 4.1.6
+Tested up to: 7.2
+Stable tag: 4.1.7
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/old-licenses/gpl-2.0.txt
 
@@ -45,6 +45,12 @@ Nice, make a post on the [Support Forum](https://wordpress.org/support/plugin/ns
 1. Adding widget in sidebar
 
 == Changelog ==
+
+= 4.1.7 - 9 Dec 2026 =
+* Restrict AJAX endpoints
+* Fix widget bugs
+* Update dependencies
+* WP Compatibility
 
 = 4.1.6 - 12 Sep 2025 =
 * Fix contributors
