@@ -68,6 +68,5 @@ document.addEventListener( 'DOMContentLoaded', function () {
 		api: ajaxurl,
 		selector: '.ns-blog-list',
 		action: 'nscw_nsbl_get_posts',
-		loading_text: nscwBlogPostsData.loading_text,
 	} );
 } );

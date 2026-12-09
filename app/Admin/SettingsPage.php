@@ -51,12 +51,12 @@ class SettingsPage {
 		$obj->set_quick_links(
 			array(
 				array(
-					'text' => esc_html__( 'Plugin Page', 'ns-category-widget' ),
+					'text' => 'Plugin Page',
 					'url'  => 'https://www.nilambar.net/2013/12/ns-category-widget-wordpress-plugin.html',
 					'type' => 'primary',
 				),
 				array(
-					'text' => esc_html__( 'Get Support', 'ns-category-widget' ),
+					'text' => 'Get Support',
 					'url'  => 'https://wordpress.org/support/plugin/ns-category-widget/#new-post',
 					'type' => 'secondary',
 				),
@@ -125,21 +125,19 @@ class SettingsPage {
 	public function render_sidebar( $obj ) {
 		$obj->render_sidebar_box(
 			array(
-				'title'   => esc_html__( 'Help & Support', 'ns-category-widget' ),
+				'title'   => 'Help &amp; Support',
 				'icon'    => 'dashicons-editor-help',
-				'content' => '<h4>' . esc_html__( 'Questions, bugs or great ideas?', 'ns-category-widget' ) . '</h4>
-				<p><a href="https://wordpress.org/support/plugin/ns-category-widget/#new-post" target="_blank">' . esc_html__( 'Visit our plugin support page', 'ns-category-widget' ) . '</a></p>
-				<h4>' . esc_html__( 'Wanna help make this plugin better?', 'ns-category-widget' ) . '</h4>
-				<p><a href="https://wordpress.org/support/plugin/ns-category-widget/reviews/#new-post" target="_blank">' .
-				/* translators: %s: WordPress.org */
-				sprintf( esc_html__( 'Review and rate this plugin on %s', 'ns-category-widget' ), 'WordPress.org' ) . '</a></p>',
+				'content' => '<h4>Questions, bugs or great ideas?</h4>
+				<p><a href="https://wordpress.org/support/plugin/ns-category-widget/#new-post" target="_blank">Visit our plugin support page</a></p>
+				<h4>Wanna help make this plugin better?</h4>
+				<p><a href="https://wordpress.org/support/plugin/ns-category-widget/reviews/#new-post" target="_blank">Review and rate this plugin on WordPress.org</a></p>',
 			),
 			$obj
 		);
 
 		$obj->render_sidebar_box(
 			array(
-				'title'   => esc_html__( 'Recommended Plugins', 'ns-category-widget' ),
+				'title'   => 'Recommended Plugins',
 				'content' => '<ul>
 												<li><a href="https://wordpress.org/plugins/ns-featured-posts/" target="_blank">NS Featured Posts</a></li>
 												<li><a href="https://wordpress.org/plugins/ns-category-widget/" target="_blank">NS Category Widget</a></li>
@@ -152,7 +150,7 @@ class SettingsPage {
 
 		$obj->render_sidebar_box(
 			array(
-				'title'   => esc_html__( 'Recent Blog Posts', 'ns-category-widget' ),
+				'title'   => 'Recent Blog Posts',
 				'content' => '<div class="ns-blog-list"></div>',
 			),
 			$obj
@@ -172,14 +170,6 @@ class SettingsPage {
 		}
 
 		wp_enqueue_script( 'ns-category-widget-settings', NS_CATEGORY_WIDGET_URL . '/build/blog-posts.js', array(), NS_CATEGORY_WIDGET_VERSION, true );
-
-		wp_localize_script(
-			'ns-category-widget-settings',
-			'nscwBlogPostsData',
-			array(
-				'loading_text' => __( 'Loading...', 'ns-category-widget' ),
-			)
-		);
 	}
 
 	/**
