@@ -1,13 +1,11 @@
 {
 	"files": [
-		"**/*",
-		"!*.js",
-		"!easy-replace.json",
-		"!package.json",
-		"!*.lock",
-		"!*.md",
-		"!*.yaml",
-		"!languages/**/*",
-		"!src/**/*"
+		"app/**/*",
+		"build/**/*",
+		"third-party/**/*",
+		"vendor/**/*",
+		"composer.json",
+		"ns-category-widget.php",
+		"readme.txt"
 	]
 }
