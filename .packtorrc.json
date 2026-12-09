@@ -1,0 +1,13 @@
+{
+	"files": [
+		"**/*",
+		"!*.js",
+		"!easy-replace.json",
+		"!package.json",
+		"!*.lock",
+		"!*.md",
+		"!*.yaml",
+		"!languages/**/*",
+		"!src/**/*"
+	]
+}

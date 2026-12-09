@@ -17,38 +17,24 @@
 	"bugs": {
 		"url": "https://github.com/ernilambar/ns-category-widget/issues"
 	},
-	"packtor": {
-		"files": [
-			"**/*",
-			"!*.js",
-			"!easy-replace-in-files.json",
-			"!package.json",
-			"!*.lock",
-			"!*.md",
-			"!*.yaml",
-			"!languages/**/*",
-			"!src/**/*"
-		]
+	"engines": {
+		"node": "^24.11.0"
 	},
+	"packageManager": "pnpm@12.26.0",
 	"browserslist": "> 1%, not dead",
-	"npmpackagejsonlint": {
-		"extends": "@wordpress/npm-package-json-lint-config"
-	},
 	"devDependencies": {
-		"@babel/cli": "^7.29.17",
-		"@babel/core": "^7.29.17",
-		"@babel/preset-env": "^7.29.17",
-		"@wordpress/npm-package-json-lint-config": "^5.57.0",
-		"@wordpress/prettier-config": "^4.57.0",
-		"babel-loader": "^9.2.1",
-		"easy-replace-in-files": "^1.0.5",
-		"npm-package-json-lint": "^8.0.0",
-		"packtor": "^1.0.4",
+		"@babel/cli": "^8.1.5",
+		"@babel/core": "^8.1.5",
+		"@babel/preset-env": "^8.1.5",
+		"@wordpress/prettier-config": "^5.3.0",
+		"babel-loader": "^10.1.1",
+		"easy-replace-in-files": "^3.0.0",
+		"packtor": "^2.0.0",
 		"prettier": "npm:wp-prettier@^3.9.6",
 		"rimraf": "^6.1.4",
 		"webpack": "^5.113.0",
-		"webpack-cli": "^5.1.4",
-		"wp-deployer": "^1.0.3"
+		"webpack-cli": "^7.3.3",
+		"wp-deployer": "^3.0.0"
 	},
 	"wpDeployer": {
 		"repoType": "plugin",
@@ -61,7 +47,6 @@
 		"build": "webpack --mode=production --no-devtool",
 		"format": "prettier \"**/*.{cjs,css,js,json,mjs}\" --write",
 		"version": "easy-replace-in-files",
-		"lint-pkg-json": "npmPkgJsonLint .",
 		"prewpdeploy": "pnpm run deploy",
 		"wpdeploy": "wp-deployer",
 		"clean": "rimraf build deploy vendor",
