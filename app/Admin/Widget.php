@@ -21,8 +21,8 @@ class Widget {
 	 */
 	public function register() {
 		add_action( 'admin_enqueue_scripts', array( $this, 'load_assets' ) );
-		add_action( 'wp_ajax_populate_categories', array( $this, 'ajax_populate_categories' ) );
-		add_action( 'wp_ajax_nopriv_populate_categories', array( $this, 'ajax_populate_categories' ) );
+		add_action( 'customize_controls_enqueue_scripts', array( $this, 'enqueue_widget_script' ) );
+		add_action( 'wp_ajax_nscw_populate_categories', array( $this, 'ajax_populate_categories' ) );
 	}
 
 	/**
@@ -31,9 +31,18 @@ class Widget {
 	 * @since 4.0.0
 	 */
 	public function ajax_populate_categories() {
+		if ( ! current_user_can( 'edit_theme_options' ) ) {
+			wp_send_json_error( null, 403 );
+		}
+
 		$output = array();
 
 		$taxonomy = ( isset( $_POST['taxonomy'] ) && ! empty( $_POST['taxonomy'] ) ) ? sanitize_text_field( wp_unslash( $_POST['taxonomy'] ) ) : '';
+
+		if ( ! taxonomy_exists( $taxonomy ) ) {
+			wp_send_json_error( null, 400 );
+		}
+
 		$name     = ( isset( $_POST['name'] ) && ! empty( $_POST['name'] ) ) ? sanitize_text_field( wp_unslash( $_POST['name'] ) ) : '';
 		$id       = ( isset( $_POST['id'] ) && ! empty( $_POST['id'] ) ) ? sanitize_text_field( wp_unslash( $_POST['id'] ) ) : '';
 
@@ -65,6 +74,15 @@ class Widget {
 			return;
 		}
 
+		$this->enqueue_widget_script();
+	}
+
+	/**
+	 * Enqueue widget script.
+	 *
+	 * @since 4.1.7
+	 */
+	public function enqueue_widget_script() {
 		wp_enqueue_script( 'nscw-widget-script', NS_CATEGORY_WIDGET_URL . '/build/widget.js', array(), NS_CATEGORY_WIDGET_VERSION, true );
 	}
 }

@@ -19,7 +19,7 @@ document.addEventListener( 'DOMContentLoaded', function () {
 
 			const formData = new FormData();
 
-			formData.append( 'action', 'populate_categories' );
+			formData.append( 'action', 'nscw_populate_categories' );
 			formData.append( 'taxonomy', event.target.value );
 			formData.append( 'name', event.target.getAttribute( 'data-name' ) );
 			formData.append( 'id', event.target.getAttribute( 'data-id' ) );
@@ -30,6 +30,10 @@ document.addEventListener( 'DOMContentLoaded', function () {
 			} )
 				.then( ( res ) => res.json() )
 				.then( ( rawData ) => {
+					if ( ! rawData.success ) {
+						return;
+					}
+
 					const targetDropdown =
 						event.target.parentNode.parentNode.querySelector( '.nscw-cat-list' );
 					targetDropdown.innerHTML = rawData.data.html;

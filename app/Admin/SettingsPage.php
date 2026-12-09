@@ -25,7 +25,6 @@ class SettingsPage {
 	public function register() {
 		add_action( 'optioner_admin_init', array( $this, 'register_plugin_options' ) );
 		add_action( 'admin_enqueue_scripts', array( $this, 'load_assets' ) );
-		add_action( 'wp_ajax_nopriv_nscw_nsbl_get_posts', array( $this, 'get_posts_ajax_callback' ) );
 		add_action( 'wp_ajax_nscw_nsbl_get_posts', array( $this, 'get_posts_ajax_callback' ) );
 	}
 
@@ -52,12 +51,12 @@ class SettingsPage {
 		$obj->set_quick_links(
 			array(
 				array(
-					'text' => 'Plugin Page',
+					'text' => esc_html__( 'Plugin Page', 'ns-category-widget' ),
 					'url'  => 'https://www.nilambar.net/2013/12/ns-category-widget-wordpress-plugin.html',
 					'type' => 'primary',
 				),
 				array(
-					'text' => 'Get Support',
+					'text' => esc_html__( 'Get Support', 'ns-category-widget' ),
 					'url'  => 'https://wordpress.org/support/plugin/ns-category-widget/#new-post',
 					'type' => 'secondary',
 				),
@@ -126,19 +125,21 @@ class SettingsPage {
 	public function render_sidebar( $obj ) {
 		$obj->render_sidebar_box(
 			array(
-				'title'   => 'Help &amp; Support',
+				'title'   => esc_html__( 'Help & Support', 'ns-category-widget' ),
 				'icon'    => 'dashicons-editor-help',
-				'content' => '<h4>Questions, bugs or great ideas?</h4>
-				<p><a href="https://wordpress.org/support/plugin/ns-category-widget/#new-post" target="_blank">Visit our plugin support page</a></p>
-				<h4>Wanna help make this plugin better?</h4>
-				<p><a href="https://wordpress.org/support/plugin/ns-category-widget/reviews/#new-post" target="_blank">Review and rate this plugin on WordPress.org</a></p>',
+				'content' => '<h4>' . esc_html__( 'Questions, bugs or great ideas?', 'ns-category-widget' ) . '</h4>
+				<p><a href="https://wordpress.org/support/plugin/ns-category-widget/#new-post" target="_blank">' . esc_html__( 'Visit our plugin support page', 'ns-category-widget' ) . '</a></p>
+				<h4>' . esc_html__( 'Wanna help make this plugin better?', 'ns-category-widget' ) . '</h4>
+				<p><a href="https://wordpress.org/support/plugin/ns-category-widget/reviews/#new-post" target="_blank">' .
+				/* translators: %s: WordPress.org */
+				sprintf( esc_html__( 'Review and rate this plugin on %s', 'ns-category-widget' ), 'WordPress.org' ) . '</a></p>',
 			),
 			$obj
 		);
 
 		$obj->render_sidebar_box(
 			array(
-				'title'   => 'Recommended Plugins',
+				'title'   => esc_html__( 'Recommended Plugins', 'ns-category-widget' ),
 				'content' => '<ul>
 												<li><a href="https://wordpress.org/plugins/ns-featured-posts/" target="_blank">NS Featured Posts</a></li>
 												<li><a href="https://wordpress.org/plugins/ns-category-widget/" target="_blank">NS Category Widget</a></li>
@@ -151,7 +152,7 @@ class SettingsPage {
 
 		$obj->render_sidebar_box(
 			array(
-				'title'   => 'Recent Blog Posts',
+				'title'   => esc_html__( 'Recent Blog Posts', 'ns-category-widget' ),
 				'content' => '<div class="ns-blog-list"></div>',
 			),
 			$obj
@@ -171,6 +172,14 @@ class SettingsPage {
 		}
 
 		wp_enqueue_script( 'ns-category-widget-settings', NS_CATEGORY_WIDGET_URL . '/build/blog-posts.js', array(), NS_CATEGORY_WIDGET_VERSION, true );
+
+		wp_localize_script(
+			'ns-category-widget-settings',
+			'nscwBlogPostsData',
+			array(
+				'loading_text' => __( 'Loading...', 'ns-category-widget' ),
+			)
+		);
 	}
 
 	/**
@@ -179,6 +188,10 @@ class SettingsPage {
 	 * @since 4.0.0
 	 */
 	public function get_posts_ajax_callback() {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_send_json_error( null, 403 );
+		}
+
 		$output = array();
 
 		$posts = $this->get_blog_feed_items();
@@ -219,8 +232,8 @@ class SettingsPage {
 			foreach ( $rss_items as $item ) {
 				$feed_item = array();
 
-				$feed_item['title'] = $item->get_title();
-				$feed_item['url']   = $item->get_permalink();
+				$feed_item['title'] = wp_strip_all_tags( $item->get_title() );
+				$feed_item['url']   = esc_url_raw( $item->get_permalink() );
 
 				$output[] = $feed_item;
 			}

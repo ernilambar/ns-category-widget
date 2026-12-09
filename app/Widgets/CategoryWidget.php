@@ -41,13 +41,7 @@ class CategoryWidget extends WP_Widget {
 	 * @param array $instance Widget instance.
 	 */
 	public function widget( $args, $instance ) {
-		if ( ! isset( $args['widget_id'] ) ) {
-			$args['widget_id'] = $this->id;
-		}
-
 		$title = apply_filters( 'widget_title', empty( $instance['title'] ) ? '' : $instance['title'], $instance, $this->id_base );
-
-		$widget_id = $args['widget_id'];
 
 		$taxonomy         = ! empty( $instance['taxonomy'] ) ? $instance['taxonomy'] : 'category';
 		$parent_category  = ! empty( $instance['parent_category'] ) ? $instance['parent_category'] : 0;
@@ -98,7 +92,9 @@ class CategoryWidget extends WP_Widget {
 			$class_text = 'nscw-active-tree';
 		}
 
-		echo '<div class="' . esc_attr( $class_text ) . '">';
+		$tree_id = wp_unique_id( 'nscw-tree-' );
+
+		echo '<div id="' . esc_attr( $tree_id ) . '" class="' . esc_attr( $class_text ) . '">';
 		echo '<ul class="cat-list">';
 		wp_list_categories( apply_filters( 'widget_categories_args', $cat_args ) );
 		echo '</ul>';
@@ -109,32 +105,35 @@ class CategoryWidget extends WP_Widget {
 			if ( 1 === $tree_save_state ) {
 				$tree_plugins[] = 'state';
 			}
-			?>
-			<script>
-			(function ( $ ) {
-				"use strict";
 
-				$(function () {
+			$tree_config = array(
+				'plugins' => $tree_plugins,
+				'core'    => array(
+					'themes' => array(
+						'icons' => 1 === $tree_show_icons,
+						'dots'  => 1 === $tree_show_dots,
+					),
+				),
+			);
 
-					$('#<?php echo esc_attr( $widget_id ); ?> div').jstree({
-						'plugins':[<?php echo '"' . implode( '","', $tree_plugins ) . '"'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>],
-						'core' : {
-						'themes' : {
-							'icons' : <?php echo ( 1 === $tree_show_icons ) ? 'true' : 'false'; ?>,
-							'dots' : <?php echo ( 1 === $tree_show_dots ) ? 'true' : 'false'; ?>
-						}
-						}
-					});
-					//
-					$('body').on('click','#<?php echo esc_attr( $widget_id ); ?> div a', function(e){
-						window.location = $(this).attr('href');
-					});
-				});
+			$tree_script = sprintf(
+				'(function ( $ ) {
+					"use strict";
 
-			}(jQuery));
+					$(function () {
+						$( %1$s ).jstree( %2$s );
 
-			</script>
-			<?php
+						$( "body" ).on( "click", %3$s, function () {
+							window.location = $( this ).attr( "href" );
+						} );
+					} );
+				}( jQuery ));',
+				wp_json_encode( '#' . $tree_id ),
+				wp_json_encode( $tree_config ),
+				wp_json_encode( '#' . $tree_id . ' a' )
+			);
+
+			wp_add_inline_script( 'tree-script', $tree_script );
 		} // End if.
 
 		echo $args['after_widget']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
@@ -161,17 +160,8 @@ class CategoryWidget extends WP_Widget {
 		$instance['hide_empty']       = ! empty( $new_instance['hide_empty'] ) ? 1 : 0;
 		$instance['show_post_count']  = ! empty( $new_instance['show_post_count'] ) ? 1 : 0;
 		$instance['number']           = ( ! empty( $new_instance['number'] ) ) ? absint( $new_instance['number'] ) : '';
-		$instance['include_category'] = trim( sanitize_text_field( $new_instance['include_category'] ) );
-
-		$str = explode( ',', $instance['include_category'] );
-		array_walk( $str, 'intval' );
-		$instance['include_category'] = implode( ',', $str );
-
-		$instance['exclude_category'] = sanitize_text_field( $new_instance['exclude_category'] );
-
-		$str = explode( ',', $instance['exclude_category'] );
-		array_walk( $str, 'intval' );
-		$instance['exclude_category'] = implode( ',', $str );
+		$instance['include_category'] = implode( ',', array_filter( wp_parse_id_list( $new_instance['include_category'] ) ) );
+		$instance['exclude_category'] = implode( ',', array_filter( wp_parse_id_list( $new_instance['exclude_category'] ) ) );
 
 		$instance['enable_tree']     = ! empty( $new_instance['enable_tree'] ) ? 1 : 0;
 		$instance['tree_show_icons'] = ! empty( $new_instance['tree_show_icons'] ) ? 1 : 0;
@@ -197,7 +187,6 @@ class CategoryWidget extends WP_Widget {
 				'title'            => esc_html__( 'Categories', 'ns-category-widget' ),
 				'taxonomy'         => 'category',
 				'parent_category'  => '',
-				'depth '           => 1,
 				'orderby'          => 'name',
 				'order'            => 'asc',
 				'hide_empty'       => 0,
