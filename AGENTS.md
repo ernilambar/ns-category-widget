@@ -24,7 +24,7 @@ composer run-script lint                                    # PHP syntax lint + 
 composer run-script phpcs                                   # PHPCS only
 composer run-script format                                  # PHPCBF auto-fix PHP
 pnpm run format                                             # Prettier write for JS/CSS/JSON
-pnpm exec prettier "**/*.{cjs,css,js,json,mjs}" --check     # Prettier check only
+pnpm exec prettier . --check                                # Prettier check only
 pnpm run version                                            # Sync version from package.json to readme.txt + main file
 pnpm run deploy                                             # Clean, vendor, build, package into deploy/
 ```
@@ -46,7 +46,7 @@ Run these in order. Each must exit with code 0 before a task counts as complete:
 ```sh
 composer validate
 composer run-script lint
-pnpm exec prettier "**/*.{cjs,css,js,json,mjs}" --check
+pnpm exec prettier . --check
 pnpm run build
 ```
 

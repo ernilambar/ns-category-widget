@@ -22,7 +22,7 @@
 		"predeploy": "pnpm run clean && pnpm run vendor && pnpm run build",
 		"deploy": "packtor",
 		"dev": "webpack --watch",
-		"format": "prettier \"**/*.{cjs,css,js,json,mjs}\" --write",
+		"format": "prettier . --write --log-level warn",
 		"vendor": "composer install --no-dev --no-scripts -o",
 		"version": "easy-replace-in-files"
 	},
