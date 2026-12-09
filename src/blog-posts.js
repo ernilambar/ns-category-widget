@@ -24,6 +24,7 @@ document.addEventListener( 'DOMContentLoaded', function () {
 			api: '',
 			selector: '#blog-list',
 			action: 'blog_posts',
+			nonce: '',
 			loading_text: 'Loading...',
 			list_type: 'ul',
 		};
@@ -43,6 +44,7 @@ document.addEventListener( 'DOMContentLoaded', function () {
 		const formData = new FormData();
 
 		formData.append( 'action', settings.action );
+		formData.append( 'nonce', settings.nonce );
 
 		targetSelector.textContent = settings.loading_text;
 
@@ -70,5 +72,6 @@ document.addEventListener( 'DOMContentLoaded', function () {
 		api: ajaxurl,
 		selector: '.ns-blog-list',
 		action: 'nscw_nsbl_get_posts',
+		nonce: nscwSettings.nonce,
 	} );
 } );

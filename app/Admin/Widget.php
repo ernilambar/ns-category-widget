@@ -35,6 +35,8 @@ class Widget {
 			wp_send_json_error( null, 403 );
 		}
 
+		check_ajax_referer( 'nscw_populate_categories', 'nonce' );
+
 		$output = array();
 
 		$taxonomy = ( isset( $_POST['taxonomy'] ) && ! empty( $_POST['taxonomy'] ) ) ? sanitize_text_field( wp_unslash( $_POST['taxonomy'] ) ) : '';
@@ -84,5 +86,13 @@ class Widget {
 	 */
 	public function enqueue_widget_script() {
 		wp_enqueue_script( 'nscw-widget-script', NS_CATEGORY_WIDGET_URL . '/build/widget.js', array(), NS_CATEGORY_WIDGET_VERSION, true );
+
+		wp_localize_script(
+			'nscw-widget-script',
+			'nscwWidget',
+			array(
+				'nonce' => wp_create_nonce( 'nscw_populate_categories' ),
+			)
+		);
 	}
 }

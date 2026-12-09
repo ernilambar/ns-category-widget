@@ -170,6 +170,14 @@ class SettingsPage {
 		}
 
 		wp_enqueue_script( 'ns-category-widget-settings', NS_CATEGORY_WIDGET_URL . '/build/blog-posts.js', array(), NS_CATEGORY_WIDGET_VERSION, true );
+
+		wp_localize_script(
+			'ns-category-widget-settings',
+			'nscwSettings',
+			array(
+				'nonce' => wp_create_nonce( 'nscw_nsbl_get_posts' ),
+			)
+		);
 	}
 
 	/**
@@ -181,6 +189,8 @@ class SettingsPage {
 		if ( ! current_user_can( 'manage_options' ) ) {
 			wp_send_json_error( null, 403 );
 		}
+
+		check_ajax_referer( 'nscw_nsbl_get_posts', 'nonce' );
 
 		$output = array();
 

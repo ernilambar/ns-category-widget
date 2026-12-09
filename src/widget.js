@@ -26,6 +26,7 @@ document.addEventListener( 'DOMContentLoaded', function () {
 			formData.append( 'taxonomy', event.target.value );
 			formData.append( 'name', event.target.getAttribute( 'data-name' ) );
 			formData.append( 'id', event.target.getAttribute( 'data-id' ) );
+			formData.append( 'nonce', nscwWidget.nonce );
 
 			fetch( ajaxurl, {
 				method: 'POST',
