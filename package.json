@@ -16,6 +16,7 @@
 	},
 	"license": "GPL-2.0-or-later",
 	"author": "Nilambar Sharma",
+	"main": "ns-category-widget.php",
 	"scripts": {
 		"build": "webpack --mode=production --no-devtool",
 		"clean": "rimraf build deploy vendor",
@@ -27,6 +28,7 @@
 		"version": "easy-replace-in-files"
 	},
 	"browserslist": "> 1%, not dead",
+	"prettier": "@wordpress/prettier-config",
 	"devDependencies": {
 		"@babel/cli": "^8.1.5",
 		"@babel/core": "^8.1.5",
@@ -43,6 +45,5 @@
 	"packageManager": "pnpm@12.26.0",
 	"engines": {
 		"node": "^24.11.0"
-	},
-	"main": "ns-category-widget.php"
+	}
 }

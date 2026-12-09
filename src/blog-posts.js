@@ -55,7 +55,9 @@ document.addEventListener( 'DOMContentLoaded', function () {
 				targetSelector.innerHTML = '';
 
 				if ( rawData.success && rawData.data.length ) {
-					targetSelector.appendChild( generateList( rawData.data, settings ) );
+					targetSelector.appendChild(
+						generateList( rawData.data, settings )
+					);
 				}
 			} )
 			.catch( ( err ) => {

@@ -78,7 +78,10 @@
 		 * @name $.jstree.plugins
 		 */
 		plugins: {},
-		path: src && src.indexOf( '/' ) !== -1 ? src.replace( /\/[^\/]+$/, '' ) : '',
+		path:
+			src && src.indexOf( '/' ) !== -1
+				? src.replace( /\/[^\/]+$/, '' )
+				: '',
 		idregex: /[\\:&!^|()\[\]<>@*'+~#";.,=\- \/${}%?`]/g,
 		root: '#',
 	};
@@ -163,7 +166,11 @@
 	$.jstree.reference = function ( needle ) {
 		var tmp = null,
 			obj = null;
-		if ( needle && needle.id && ( ! needle.tagName || ! needle.nodeType ) ) {
+		if (
+			needle &&
+			needle.id &&
+			( ! needle.tagName || ! needle.nodeType )
+		) {
 			needle = needle.id;
 		}
 
@@ -232,9 +239,14 @@
 			var instance = $.jstree.reference( this ),
 				method = is_method && instance ? instance[ arg ] : null;
 			// if calling a method, and method is available - execute on the instance
-			result = is_method && method ? method.apply( instance, args ) : null;
+			result =
+				is_method && method ? method.apply( instance, args ) : null;
 			// if there is no instance and no method is being called - create one
-			if ( ! instance && ! is_method && ( arg === undefined || $.isPlainObject( arg ) ) ) {
+			if (
+				! instance &&
+				! is_method &&
+				( arg === undefined || $.isPlainObject( arg ) )
+			) {
 				$.jstree.create( this, arg );
 			}
 			// if there is an instance and no method is called - return the instance
@@ -263,7 +275,10 @@
 	 */
 	$.expr.pseudos.jstree = $.expr.createPseudo( function ( search ) {
 		return function ( a ) {
-			return $( a ).hasClass( 'jstree' ) && $( a ).data( 'jstree' ) !== undefined;
+			return (
+				$( a ).hasClass( 'jstree' ) &&
+				$( a ).data( 'jstree' ) !== undefined
+			);
 		};
 	} );
 
@@ -488,7 +503,9 @@
 				} else {
 					var o = this.get_parent( e.currentTarget );
 					if ( o && o.id !== $.jstree.root ) {
-						this.get_node( o, true ).children( '.jstree-anchor' ).trigger( 'focus' );
+						this.get_node( o, true )
+							.children( '.jstree-anchor' )
+							.trigger( 'focus' );
 					}
 				}
 			},
@@ -505,14 +522,18 @@
 				e.preventDefault();
 				if ( this.is_closed( e.currentTarget ) ) {
 					this.open_node( e.currentTarget, function ( o ) {
-						this.get_node( o, true ).children( '.jstree-anchor' ).trigger( 'focus' );
+						this.get_node( o, true )
+							.children( '.jstree-anchor' )
+							.trigger( 'focus' );
 					} );
 				} else if ( this.is_open( e.currentTarget ) ) {
 					var o = this.get_node( e.currentTarget, true ).children(
 						'.jstree-children'
 					)[ 0 ];
 					if ( o ) {
-						$( this._firstChild( o ) ).children( '.jstree-anchor' ).trigger( 'focus' );
+						$( this._firstChild( o ) )
+							.children( '.jstree-anchor' )
+							.trigger( 'focus' );
 					}
 				}
 			},
@@ -533,7 +554,10 @@
 				e.preventDefault();
 				var o = this._firstChild( this.get_container_ul()[ 0 ] );
 				if ( o ) {
-					$( o ).children( '.jstree-anchor' ).filter( ':visible' ).trigger( 'focus' );
+					$( o )
+						.children( '.jstree-anchor' )
+						.filter( ':visible' )
+						.trigger( 'focus' );
 				}
 			},
 			end: function ( e ) {
@@ -611,7 +635,9 @@
 			this._data.core.ready = false;
 			this._data.core.loaded = false;
 			this._data.core.rtl = this.element.css( 'direction' ) === 'rtl';
-			this.element[ this._data.core.rtl ? 'addClass' : 'removeClass' ]( 'jstree-rtl' );
+			this.element[ this._data.core.rtl ? 'addClass' : 'removeClass' ](
+				'jstree-rtl'
+			);
 			this.element.attr( 'role', 'tree' );
 			if ( this.settings.core.multiple ) {
 				this.element.attr( 'aria-multiselectable', true );
@@ -652,9 +678,15 @@
 					this.get_string( 'Loading ...' ) +
 					'</a></li></ul>'
 			);
-			this.element.attr( 'aria-activedescendant', 'j' + this._id + '_loading' );
+			this.element.attr(
+				'aria-activedescendant',
+				'j' + this._id + '_loading'
+			);
 			this._data.core.li_height =
-				this.get_container_ul().children( 'li' ).first().outerHeight() || 24;
+				this.get_container_ul()
+					.children( 'li' )
+					.first()
+					.outerHeight() || 24;
 			this._data.core.node = this._create_prototype_node();
 			/**
 			 * triggered after the loading text is shown and before loading starts
@@ -828,9 +860,15 @@
 			if ( e.shiftKey ) {
 				parts.push( 'shift' );
 			}
-			parts.push( keys[ e.which ] ? keys[ e.which ].toLowerCase() : e.which );
+			parts.push(
+				keys[ e.which ] ? keys[ e.which ].toLowerCase() : e.which
+			);
 			parts = parts.sort().join( '-' ).toLowerCase();
-			if ( parts === 'shift-shift' || parts === 'ctrl-ctrl' || parts === 'alt-alt' ) {
+			if (
+				parts === 'shift-shift' ||
+				parts === 'ctrl-ctrl' ||
+				parts === 'alt-alt'
+			) {
 				return null;
 			}
 
@@ -889,7 +927,10 @@
 				was_click = 0;
 			this.element
 				.on( 'dblclick.jstree', function ( e ) {
-					if ( e.target.tagName && e.target.tagName.toLowerCase() === 'input' ) {
+					if (
+						e.target.tagName &&
+						e.target.tagName.toLowerCase() === 'input'
+					) {
 						return true;
 					}
 					if ( document.selection && document.selection.empty ) {
@@ -927,7 +968,10 @@
 					'dblclick.jstree',
 					'.jstree-anchor',
 					function ( e ) {
-						if ( e.target.tagName && e.target.tagName.toLowerCase() === 'input' ) {
+						if (
+							e.target.tagName &&
+							e.target.tagName.toLowerCase() === 'input'
+						) {
 							return true;
 						}
 						if ( this.settings.core.dblclick_toggle ) {
@@ -950,7 +994,10 @@
 					'keydown.jstree',
 					'.jstree-anchor',
 					function ( e ) {
-						if ( e.target.tagName && e.target.tagName.toLowerCase() === 'input' ) {
+						if (
+							e.target.tagName &&
+							e.target.tagName.toLowerCase() === 'input'
+						) {
 							return true;
 						}
 						if ( this._data.core.rtl ) {
@@ -973,12 +1020,21 @@
 					'load_node.jstree',
 					function ( e, data ) {
 						if ( data.status ) {
-							if ( data.node.id === $.jstree.root && ! this._data.core.loaded ) {
+							if (
+								data.node.id === $.jstree.root &&
+								! this._data.core.loaded
+							) {
 								this._data.core.loaded = true;
-								if ( this._firstChild( this.get_container_ul()[ 0 ] ) ) {
+								if (
+									this._firstChild(
+										this.get_container_ul()[ 0 ]
+									)
+								) {
 									this.element.attr(
 										'aria-activedescendant',
-										this._firstChild( this.get_container_ul()[ 0 ] ).id
+										this._firstChild(
+											this.get_container_ul()[ 0 ]
+										).id
 									);
 								}
 								/**
@@ -993,34 +1049,60 @@
 									function () {
 										if (
 											this.element &&
-											! this.get_container_ul().find( '.jstree-loading' )
-												.length
+											! this.get_container_ul().find(
+												'.jstree-loading'
+											).length
 										) {
 											this._data.core.ready = true;
-											if ( this._data.core.selected.length ) {
-												if ( this.settings.core.expand_selected_onload ) {
+											if (
+												this._data.core.selected.length
+											) {
+												if (
+													this.settings.core
+														.expand_selected_onload
+												) {
 													var tmp = [],
 														i,
 														j;
 													for (
-														i = 0, j = this._data.core.selected.length;
+														i = 0,
+															j =
+																this._data.core
+																	.selected
+																	.length;
 														i < j;
 														i++
 													) {
 														tmp = tmp.concat(
 															this._model.data[
-																this._data.core.selected[ i ]
+																this._data.core
+																	.selected[
+																	i
+																]
 															].parents
 														);
 													}
-													tmp = $.vakata.array_unique( tmp );
-													for ( i = 0, j = tmp.length; i < j; i++ ) {
-														this.open_node( tmp[ i ], false, 0 );
+													tmp =
+														$.vakata.array_unique(
+															tmp
+														);
+													for (
+														i = 0, j = tmp.length;
+														i < j;
+														i++
+													) {
+														this.open_node(
+															tmp[ i ],
+															false,
+															0
+														);
 													}
 												}
 												this.trigger( 'changed', {
 													action: 'ready',
-													selected: this._data.core.selected,
+													selected:
+														this._data.core
+															.selected,
 												} );
 											}
 											/**
@@ -1041,7 +1123,10 @@
 				.on(
 					'keypress.jstree',
 					function ( e ) {
-						if ( e.target.tagName && e.target.tagName.toLowerCase() === 'input' ) {
+						if (
+							e.target.tagName &&
+							e.target.tagName.toLowerCase() === 'input'
+						) {
 							return true;
 						}
 						if ( tout ) {
@@ -1052,7 +1137,9 @@
 						}, 500 );
 
 						var chr = String.fromCharCode( e.which ).toLowerCase(),
-							col = this.element.find( '.jstree-anchor' ).filter( ':visible' ),
+							col = this.element
+								.find( '.jstree-anchor' )
+								.filter( ':visible' ),
 							ind = col.index( document.activeElement ) || 0,
 							end = false;
 						word += chr;
@@ -1061,7 +1148,12 @@
 						if ( word.length > 1 ) {
 							col.slice( ind ).each(
 								function ( i, v ) {
-									if ( $( v ).text().toLowerCase().indexOf( word ) === 0 ) {
+									if (
+										$( v )
+											.text()
+											.toLowerCase()
+											.indexOf( word ) === 0
+									) {
 										$( v ).trigger( 'focus' );
 										end = true;
 										return false;
@@ -1075,7 +1167,12 @@
 							// match for whole word from the beginning of the tree
 							col.slice( 0, ind ).each(
 								function ( i, v ) {
-									if ( $( v ).text().toLowerCase().indexOf( word ) === 0 ) {
+									if (
+										$( v )
+											.text()
+											.toLowerCase()
+											.indexOf( word ) === 0
+									) {
 										$( v ).trigger( 'focus' );
 										end = true;
 										return false;
@@ -1089,13 +1186,23 @@
 						// list nodes that start with that letter (only if word consists of a single char)
 						if (
 							new RegExp(
-								'^' + chr.replace( /[-\/\\^$*+?.()|[\]{}]/g, '\\$&' ) + '+$'
+								'^' +
+									chr.replace(
+										/[-\/\\^$*+?.()|[\]{}]/g,
+										'\\$&'
+									) +
+									'+$'
 							).test( word )
 						) {
 							// search for the next node starting with that letter
 							col.slice( ind + 1 ).each(
 								function ( i, v ) {
-									if ( $( v ).text().toLowerCase().charAt( 0 ) === chr ) {
+									if (
+										$( v )
+											.text()
+											.toLowerCase()
+											.charAt( 0 ) === chr
+									) {
 										$( v ).trigger( 'focus' );
 										end = true;
 										return false;
@@ -1109,7 +1216,12 @@
 							// search from the beginning
 							col.slice( 0, ind + 1 ).each(
 								function ( i, v ) {
-									if ( $( v ).text().toLowerCase().charAt( 0 ) === chr ) {
+									if (
+										$( v )
+											.text()
+											.toLowerCase()
+											.charAt( 0 ) === chr
+									) {
 										$( v ).trigger( 'focus' );
 										end = true;
 										return false;
@@ -1138,11 +1250,25 @@
 				.on(
 					'loading.jstree',
 					function () {
-						this[ this._data.core.themes.dots ? 'show_dots' : 'hide_dots' ]();
-						this[ this._data.core.themes.icons ? 'show_icons' : 'hide_icons' ]();
-						this[ this._data.core.themes.stripes ? 'show_stripes' : 'hide_stripes' ]();
 						this[
-							this._data.core.themes.ellipsis ? 'show_ellipsis' : 'hide_ellipsis'
+							this._data.core.themes.dots
+								? 'show_dots'
+								: 'hide_dots'
+						]();
+						this[
+							this._data.core.themes.icons
+								? 'show_icons'
+								: 'hide_icons'
+						]();
+						this[
+							this._data.core.themes.stripes
+								? 'show_stripes'
+								: 'hide_stripes'
+						]();
+						this[
+							this._data.core.themes.ellipsis
+								? 'show_ellipsis'
+								: 'hide_ellipsis'
 						]();
 					}.bind( this )
 				)
@@ -1151,7 +1277,9 @@
 					'.jstree-anchor',
 					function ( e ) {
 						this._data.core.focused = null;
-						$( e.currentTarget ).filter( '.jstree-hovered' ).trigger( 'mouseleave' );
+						$( e.currentTarget )
+							.filter( '.jstree-hovered' )
+							.trigger( 'mouseleave' );
 						this.element.attr( 'tabindex', '0' );
 						$( e.currentTarget ).attr( 'tabindex', '-1' );
 					}.bind( this )
@@ -1187,7 +1315,9 @@
 								true
 							);
 							if ( act ) {
-								act.find( '> .jstree-anchor' ).trigger( 'focus' );
+								act.find( '> .jstree-anchor' ).trigger(
+									'focus'
+								);
 							}
 						}
 					}.bind( this )
@@ -1228,7 +1358,10 @@
 				data = {};
 			}
 			data.instance = this;
-			this.element.triggerHandler( ev.replace( '.jstree', '' ) + '.jstree', data );
+			this.element.triggerHandler(
+				ev.replace( '.jstree', '' ) + '.jstree',
+				data
+			);
 		},
 		/**
 		 * returns the jQuery extended instance container
@@ -1331,16 +1464,28 @@
 					obj = this._model.data[ obj.replace( /^#/, '' ) ];
 				} else if (
 					typeof obj === 'string' &&
-					( dom = $( '#' + obj.replace( $.jstree.idregex, '\\$&' ), this.element ) )
-						.length &&
-					this._model.data[ dom.closest( '.jstree-node' ).attr( 'id' ) ]
+					( dom = $(
+						'#' + obj.replace( $.jstree.idregex, '\\$&' ),
+						this.element
+					) ).length &&
+					this._model.data[
+						dom.closest( '.jstree-node' ).attr( 'id' )
+					]
 				) {
-					obj = this._model.data[ dom.closest( '.jstree-node' ).attr( 'id' ) ];
+					obj =
+						this._model.data[
+							dom.closest( '.jstree-node' ).attr( 'id' )
+						];
 				} else if (
 					( dom = this.element.find( obj ) ).length &&
-					this._model.data[ dom.closest( '.jstree-node' ).attr( 'id' ) ]
+					this._model.data[
+						dom.closest( '.jstree-node' ).attr( 'id' )
+					]
 				) {
-					obj = this._model.data[ dom.closest( '.jstree-node' ).attr( 'id' ) ];
+					obj =
+						this._model.data[
+							dom.closest( '.jstree-node' ).attr( 'id' )
+						];
 				} else if (
 					( dom = this.element.find( obj ) ).length &&
 					dom.hasClass( 'jstree' )
@@ -1354,7 +1499,14 @@
 					obj =
 						obj.id === $.jstree.root
 							? this.element
-							: $( '#' + obj.id.replace( $.jstree.idregex, '\\$&' ), this.element );
+							: $(
+									'#' +
+										obj.id.replace(
+											$.jstree.idregex,
+											'\\$&'
+										),
+									this.element
+								);
 				}
 				return obj;
 			} catch ( ex ) {
@@ -1379,7 +1531,9 @@
 				p = [];
 			p.push( ids ? obj.id : obj.text );
 			for ( i = 0, j = obj.parents.length; i < j; i++ ) {
-				p.push( ids ? obj.parents[ i ] : this.get_text( obj.parents[ i ] ) );
+				p.push(
+					ids ? obj.parents[ i ] : this.get_text( obj.parents[ i ] )
+				);
 			}
 			p = p.reverse().slice( 1 );
 			return glue ? p.join( glue ) : p;
@@ -1412,7 +1566,9 @@
 				return tmp ? $( tmp ) : false;
 			}
 			if ( obj.hasClass( 'jstree-open' ) ) {
-				tmp = this._firstChild( obj.children( '.jstree-children' )[ 0 ] );
+				tmp = this._firstChild(
+					obj.children( '.jstree-children' )[ 0 ]
+				);
 				while ( tmp && tmp.offsetHeight === 0 ) {
 					tmp = this._nextSibling( tmp );
 				}
@@ -1474,7 +1630,9 @@
 				return obj;
 			}
 			tmp = obj[ 0 ].parentNode.parentNode;
-			return tmp && tmp.className && tmp.className.indexOf( 'jstree-node' ) !== -1
+			return tmp &&
+				tmp.className &&
+				tmp.className.indexOf( 'jstree-node' ) !== -1
 				? $( tmp )
 				: false;
 		},
@@ -1505,7 +1663,9 @@
 			if ( ! obj || ! obj.length ) {
 				return false;
 			}
-			return obj.children( '.jstree-children' ).children( '.jstree-node' );
+			return obj
+				.children( '.jstree-children' )
+				.children( '.jstree-node' );
 		},
 		/**
 		 * checks if a node has children
@@ -1515,7 +1675,9 @@
 		 */
 		is_parent: function ( obj ) {
 			obj = this.get_node( obj );
-			return obj && ( obj.state.loaded === false || obj.children.length > 0 );
+			return (
+				obj && ( obj.state.loaded === false || obj.children.length > 0 )
+			);
 		},
 		/**
 		 * checks if a node is loaded (its children are available)
@@ -1596,15 +1758,18 @@
 			if ( obj.state.loaded ) {
 				obj.state.loaded = false;
 				for ( i = 0, j = obj.parents.length; i < j; i++ ) {
-					this._model.data[ obj.parents[ i ] ].children_d = $.vakata.array_filter(
-						this._model.data[ obj.parents[ i ] ].children_d,
-						function ( v ) {
-							return $.inArray( v, obj.children_d ) === -1;
-						}
-					);
+					this._model.data[ obj.parents[ i ] ].children_d =
+						$.vakata.array_filter(
+							this._model.data[ obj.parents[ i ] ].children_d,
+							function ( v ) {
+								return $.inArray( v, obj.children_d ) === -1;
+							}
+						);
 				}
 				for ( k = 0, l = obj.children_d.length; k < l; k++ ) {
-					if ( this._model.data[ obj.children_d[ k ] ].state.selected ) {
+					if (
+						this._model.data[ obj.children_d[ k ] ].state.selected
+					) {
 						c = true;
 					}
 					delete this._model.data[ obj.children_d[ k ] ];
@@ -1648,23 +1813,35 @@
 						m = this._model.data,
 						has_children = false;
 					for ( i = 0, j = obj.children.length; i < j; i++ ) {
-						if ( m[ obj.children[ i ] ] && ! m[ obj.children[ i ] ].state.hidden ) {
+						if (
+							m[ obj.children[ i ] ] &&
+							! m[ obj.children[ i ] ].state.hidden
+						) {
 							has_children = true;
 							break;
 						}
 					}
 					if ( obj.state.loaded && dom && dom.length ) {
-						dom.removeClass( 'jstree-closed jstree-open jstree-leaf' );
+						dom.removeClass(
+							'jstree-closed jstree-open jstree-leaf'
+						);
 						if ( ! has_children ) {
 							dom.addClass( 'jstree-leaf' );
 						} else {
 							if ( obj.id !== '#' ) {
-								dom.addClass( obj.state.opened ? 'jstree-open' : 'jstree-closed' );
+								dom.addClass(
+									obj.state.opened
+										? 'jstree-open'
+										: 'jstree-closed'
+								);
 							}
 						}
 					}
 					if ( obj.id !== $.jstree.root ) {
-						dom.children( '.jstree-anchor' ).attr( 'aria-busy', false );
+						dom.children( '.jstree-anchor' ).attr(
+							'aria-busy',
+							false
+						);
 					} else {
 						dom.attr( 'aria-busy', false );
 					}
@@ -1703,7 +1880,8 @@
 			for ( i = 0, j = nodes.length; i < j; i++ ) {
 				if (
 					m[ nodes[ i ] ] &&
-					( ( ! m[ nodes[ i ] ].state.loaded && ! m[ nodes[ i ] ].state.failed ) ||
+					( ( ! m[ nodes[ i ] ].state.loaded &&
+						! m[ nodes[ i ] ].state.failed ) ||
 						( ! is_callback && force_reload ) )
 				) {
 					if ( ! this.is_loading( nodes[ i ] ) ) {
@@ -1748,7 +1926,11 @@
 				to_load.push( obj.id );
 			}
 			for ( i = 0, j = c.length; i < j; i++ ) {
-				if ( m[ c[ i ] ] && m[ c[ i ] ].state && ! m[ c[ i ] ].state.loaded ) {
+				if (
+					m[ c[ i ] ] &&
+					m[ c[ i ] ].state &&
+					! m[ c[ i ] ].state.loaded
+				) {
 					to_load.push( c[ i ] );
 				}
 			}
@@ -1807,11 +1989,15 @@
 							callback.call( this, false );
 						} else {
 							this[
-								typeof d === 'string' ? '_append_html_data' : '_append_json_data'
+								typeof d === 'string'
+									? '_append_html_data'
+									: '_append_json_data'
 							](
 								obj,
 								typeof d === 'string'
-									? $( $.parseHTML( d ) ).filter( notTextOrCommentNode )
+									? $( $.parseHTML( d ) ).filter(
+											notTextOrCommentNode
+										)
 									: d,
 								function ( status ) {
 									callback.call( this, status );
@@ -1834,14 +2020,19 @@
 					return $.ajax( s )
 						.done(
 							function ( d, t, x ) {
-								var type = x.getResponseHeader( 'Content-Type' );
+								var type =
+									x.getResponseHeader( 'Content-Type' );
 								if (
 									( type && type.indexOf( 'json' ) !== -1 ) ||
 									typeof d === 'object'
 								) {
-									return this._append_json_data( obj, d, function ( status ) {
-										callback.call( this, status );
-									} );
+									return this._append_json_data(
+										obj,
+										d,
+										function ( status ) {
+											callback.call( this, status );
+										}
+									);
 									//return callback.call(this, this._append_json_data(obj, d));
 								}
 								if (
@@ -1850,7 +2041,9 @@
 								) {
 									return this._append_html_data(
 										obj,
-										$( $.parseHTML( d ) ).filter( notTextOrCommentNode ),
+										$( $.parseHTML( d ) ).filter(
+											notTextOrCommentNode
+										),
 										function ( status ) {
 											callback.call( this, status );
 										}
@@ -1862,9 +2055,15 @@
 									plugin: 'core',
 									id: 'core_04',
 									reason: 'Could not load node',
-									data: JSON.stringify( { id: obj.id, xhr: x } ),
+									data: JSON.stringify( {
+										id: obj.id,
+										xhr: x,
+									} ),
 								};
-								this.settings.core.error.call( this, this._data.core.last_error );
+								this.settings.core.error.call(
+									this,
+									this._data.core.last_error
+								);
 								return callback.call( this, false );
 							}.bind( this )
 						)
@@ -1875,10 +2074,16 @@
 									plugin: 'core',
 									id: 'core_04',
 									reason: 'Could not load node',
-									data: JSON.stringify( { id: obj.id, xhr: f } ),
+									data: JSON.stringify( {
+										id: obj.id,
+										xhr: f,
+									} ),
 								};
 								callback.call( this, false );
-								this.settings.core.error.call( this, this._data.core.last_error );
+								this.settings.core.error.call(
+									this,
+									this._data.core.last_error
+								);
 							}.bind( this )
 						);
 				}
@@ -1901,7 +2106,10 @@
 						reason: 'Could not load node',
 						data: JSON.stringify( { id: obj.id } ),
 					};
-					this.settings.core.error.call( this, this._data.core.last_error );
+					this.settings.core.error.call(
+						this,
+						this._data.core.last_error
+					);
 					return callback.call( this, false );
 				}
 				//return callback.call(this, (obj.id === $.jstree.root ? this._append_json_data(obj, t) : false) );
@@ -1923,7 +2131,10 @@
 						reason: 'Could not load node',
 						data: JSON.stringify( { id: obj.id } ),
 					};
-					this.settings.core.error.call( this, this._data.core.last_error );
+					this.settings.core.error.call(
+						this,
+						this._data.core.last_error
+					);
 					return callback.call( this, false );
 				}
 				//return callback.call(this, (obj.id === $.jstree.root ? this._append_html_data(obj, $(s)) : false) );
@@ -1966,7 +2177,11 @@
 				j;
 			dat.each(
 				function ( i, v ) {
-					tmp = this._parse_model_from_html( $( v ), par, p.parents.concat() );
+					tmp = this._parse_model_from_html(
+						$( v ),
+						par,
+						p.parents.concat()
+					);
 					if ( tmp ) {
 						chd.push( tmp );
 						dpc.push( tmp );
@@ -1979,7 +2194,8 @@
 			p.children = chd;
 			p.children_d = dpc;
 			for ( i = 0, j = p.parents.length; i < j; i++ ) {
-				m[ p.parents[ i ] ].children_d = m[ p.parents[ i ] ].children_d.concat( dpc );
+				m[ p.parents[ i ] ].children_d =
+					m[ p.parents[ i ] ].children_d.concat( dpc );
 			}
 			/**
 			 * triggered when new data is inserted to the tree model
@@ -1993,11 +2209,16 @@
 				this._node_changed( par );
 				this.redraw();
 			} else {
-				this.get_container_ul().children( '.jstree-initial-node' ).remove();
+				this.get_container_ul()
+					.children( '.jstree-initial-node' )
+					.remove();
 				this.redraw( true );
 			}
 			if ( this._data.core.selected.length !== s ) {
-				this.trigger( 'changed', { action: 'model', selected: this._data.core.selected } );
+				this.trigger( 'changed', {
+					action: 'model',
+					selected: this._data.core.selected,
+				} );
 			}
 			cb.call( this, true );
 		},
@@ -2090,17 +2311,28 @@
 									tmp.state[ i ] = df[ i ];
 								}
 							}
-							if ( d && d.data && d.data.jstree && d.data.jstree.icon ) {
+							if (
+								d &&
+								d.data &&
+								d.data.jstree &&
+								d.data.jstree.icon
+							) {
 								tmp.icon = d.data.jstree.icon;
 							}
-							if ( tmp.icon === undefined || tmp.icon === null || tmp.icon === '' ) {
+							if (
+								tmp.icon === undefined ||
+								tmp.icon === null ||
+								tmp.icon === ''
+							) {
 								tmp.icon = true;
 							}
 							if ( d && d.data ) {
 								tmp.data = d.data;
 								if ( d.data.jstree ) {
 									for ( i in d.data.jstree ) {
-										if ( d.data.jstree.hasOwnProperty( i ) ) {
+										if (
+											d.data.jstree.hasOwnProperty( i )
+										) {
 											tmp.state[ i ] = d.data.jstree[ i ];
 										}
 									}
@@ -2137,11 +2369,17 @@
 							}
 							m[ tmp.id ] = tmp;
 							for ( i = 0, j = tmp.children.length; i < j; i++ ) {
-								c = parse_flat( m[ tmp.children[ i ] ], tmp.id, ps );
+								c = parse_flat(
+									m[ tmp.children[ i ] ],
+									tmp.id,
+									ps
+								);
 								e = m[ c ];
 								tmp.children_d.push( c );
 								if ( e.children_d.length ) {
-									tmp.children_d = tmp.children_d.concat( e.children_d );
+									tmp.children_d = tmp.children_d.concat(
+										e.children_d
+									);
 								}
 							}
 							delete d.data;
@@ -2174,7 +2412,11 @@
 							tmp = {
 								id: false,
 								text: typeof d === 'string' ? d : '',
-								icon: typeof d === 'object' && d.icon !== undefined ? d.icon : true,
+								icon:
+									typeof d === 'object' &&
+									d.icon !== undefined
+										? d.icon
+										: true,
 								parent: p,
 								parents: ps,
 								children: [],
@@ -2196,17 +2438,28 @@
 							if ( d && d.text ) {
 								tmp.text = d.text;
 							}
-							if ( d && d.data && d.data.jstree && d.data.jstree.icon ) {
+							if (
+								d &&
+								d.data &&
+								d.data.jstree &&
+								d.data.jstree.icon
+							) {
 								tmp.icon = d.data.jstree.icon;
 							}
-							if ( tmp.icon === undefined || tmp.icon === null || tmp.icon === '' ) {
+							if (
+								tmp.icon === undefined ||
+								tmp.icon === null ||
+								tmp.icon === ''
+							) {
 								tmp.icon = true;
 							}
 							if ( d && d.data ) {
 								tmp.data = d.data;
 								if ( d.data.jstree ) {
 									for ( i in d.data.jstree ) {
-										if ( d.data.jstree.hasOwnProperty( i ) ) {
+										if (
+											d.data.jstree.hasOwnProperty( i )
+										) {
 											tmp.state[ i ] = d.data.jstree[ i ];
 										}
 									}
@@ -2226,7 +2479,10 @@
 									}
 								}
 							}
-							if ( tmp.li_attr.id && ! ( tmp.id || tmp.id === 0 ) ) {
+							if (
+								tmp.li_attr.id &&
+								! ( tmp.id || tmp.id === 0 )
+							) {
 								tmp.id = tmp.li_attr.id.toString();
 							}
 							if ( ! ( tmp.id || tmp.id === 0 ) ) {
@@ -2243,15 +2499,27 @@
 								}
 							}
 							if ( d && d.children && d.children.length ) {
-								for ( i = 0, j = d.children.length; i < j; i++ ) {
-									c = parse_nest( d.children[ i ], tmp.id, ps );
+								for (
+									i = 0, j = d.children.length;
+									i < j;
+									i++
+								) {
+									c = parse_nest(
+										d.children[ i ],
+										tmp.id,
+										ps
+									);
 									e = m[ c ];
 									tmp.children.push( c );
 									if ( e.children_d.length ) {
-										tmp.children_d = tmp.children_d.concat( e.children_d );
+										tmp.children_d = tmp.children_d.concat(
+											e.children_d
+										);
 									}
 								}
-								tmp.children_d = tmp.children_d.concat( tmp.children );
+								tmp.children_d = tmp.children_d.concat(
+									tmp.children
+								);
 							}
 							if ( d && d.children && d.children === true ) {
 								tmp.state.loaded = false;
@@ -2306,13 +2574,19 @@
 								continue;
 							}
 
-							m[ dat[ i ].parent.toString() ].children.push( dat[ i ].id.toString() );
+							m[ dat[ i ].parent.toString() ].children.push(
+								dat[ i ].id.toString()
+							);
 							// populate parent.children_d
 							p.children_d.push( dat[ i ].id.toString() );
 						}
 						// 3) normalize && populate parents and children_d with recursion
 						for ( i = 0, j = p.children.length; i < j; i++ ) {
-							tmp = parse_flat( m[ p.children[ i ] ], par, p.parents.concat() );
+							tmp = parse_flat(
+								m[ p.children[ i ] ],
+								par,
+								p.parents.concat()
+							);
 							dpc.push( tmp );
 							if ( m[ tmp ].children_d.length ) {
 								dpc = dpc.concat( m[ tmp ].children_d );
@@ -2333,7 +2607,11 @@
 						};
 					} else {
 						for ( i = 0, j = dat.length; i < j; i++ ) {
-							tmp = parse_nest( dat[ i ], par, p.parents.concat() );
+							tmp = parse_nest(
+								dat[ i ],
+								par,
+								p.parents.concat()
+							);
 							if ( tmp ) {
 								chd.push( tmp );
 								dpc.push( tmp );
@@ -2357,7 +2635,10 @@
 							add: add,
 						};
 					}
-					if ( typeof window === 'undefined' || typeof window.document === 'undefined' ) {
+					if (
+						typeof window === 'undefined' ||
+						typeof window.document === 'undefined'
+					) {
 						postMessage( rslt );
 					} else {
 						return rslt;
@@ -2391,7 +2672,8 @@
 						// if selection was changed while calculating in worker
 						if (
 							r.length !== s.length ||
-							$.vakata.array_unique( r.concat( s ) ).length !== r.length
+							$.vakata.array_unique( r.concat( s ) ).length !==
+								r.length
 						) {
 							// deselect nodes that are no longer selected
 							for ( i = 0, j = r.length; i < j; i++ ) {
@@ -2411,10 +2693,14 @@
 						}
 					}
 					if ( rslt.add.length ) {
-						this._data.core.selected = this._data.core.selected.concat( rslt.add );
+						this._data.core.selected =
+							this._data.core.selected.concat( rslt.add );
 					}
 
-					this.trigger( 'model', { nodes: rslt.dpc, parent: rslt.par } );
+					this.trigger( 'model', {
+						nodes: rslt.dpc,
+						parent: rslt.par,
+					} );
 
 					if ( rslt.par !== $.jstree.root ) {
 						this._node_changed( rslt.par );
@@ -2439,13 +2725,21 @@
 						cb.call( inst, true );
 					}
 				};
-			if ( this.settings.core.worker && window.Blob && window.URL && window.Worker ) {
+			if (
+				this.settings.core.worker &&
+				window.Blob &&
+				window.URL &&
+				window.Worker
+			) {
 				try {
 					if ( this._wrk === null ) {
 						this._wrk = window.URL.createObjectURL(
-							new window.Blob( [ 'self.onmessage = ' + func.toString() ], {
-								type: 'text/javascript',
-							} )
+							new window.Blob(
+								[ 'self.onmessage = ' + func.toString() ],
+								{
+									type: 'text/javascript',
+								}
+							)
 						);
 					}
 					if ( ! this._data.core.working || force_processing ) {
@@ -2490,12 +2784,20 @@
 							w.postMessage( args );
 						}
 					} else {
-						this._data.core.worker_queue.push( [ dom, data, cb, true ] );
+						this._data.core.worker_queue.push( [
+							dom,
+							data,
+							cb,
+							true,
+						] );
 					}
 				} catch ( e ) {
 					rslt.call( this, func( args ), false );
 					if ( this._data.core.worker_queue.length ) {
-						this._append_json_data.apply( this, this._data.core.worker_queue.shift() );
+						this._append_json_data.apply(
+							this,
+							this._data.core.worker_queue.shift()
+						);
 					} else {
 						this._data.core.working = false;
 					}
@@ -2568,7 +2870,9 @@
 					}
 				} );
 			}
-			tmp = d.children( 'a' ).first().length ? d.children( 'a' ).first().clone() : d.clone();
+			tmp = d.children( 'a' ).first().length
+				? d.children( 'a' ).first().clone()
+				: d.clone();
 			tmp.children( 'ins, i, ul' ).remove();
 			tmp = tmp.html();
 			tmp = $( '<div></div>' ).html( tmp );
@@ -2576,8 +2880,12 @@
 			tmp = d.data();
 			data.data = tmp ? $.extend( true, {}, tmp ) : null;
 			data.state.opened = d.hasClass( 'jstree-open' );
-			data.state.selected = d.children( 'a' ).hasClass( 'jstree-clicked' );
-			data.state.disabled = d.children( 'a' ).hasClass( 'jstree-disabled' );
+			data.state.selected = d
+				.children( 'a' )
+				.hasClass( 'jstree-clicked' );
+			data.state.disabled = d
+				.children( 'a' )
+				.hasClass( 'jstree-disabled' );
 			if ( data.data && data.data.jstree ) {
 				for ( i in data.data.jstree ) {
 					if ( data.data.jstree.hasOwnProperty( i ) ) {
@@ -2587,12 +2895,18 @@
 			}
 			tmp = d.children( 'a' ).children( '.jstree-themeicon' );
 			if ( tmp.length ) {
-				data.icon = tmp.hasClass( 'jstree-themeicon-hidden' ) ? false : tmp.attr( 'rel' );
+				data.icon = tmp.hasClass( 'jstree-themeicon-hidden' )
+					? false
+					: tmp.attr( 'rel' );
 			}
 			if ( data.state.icon !== undefined ) {
 				data.icon = data.state.icon;
 			}
-			if ( data.icon === undefined || data.icon === null || data.icon === '' ) {
+			if (
+				data.icon === undefined ||
+				data.icon === null ||
+				data.icon === ''
+			) {
 				data.icon = true;
 			}
 			tmp = d.children( 'ul' ).children( 'li' );
@@ -2607,7 +2921,9 @@
 						e = this._model.data[ c ];
 						data.children.push( c );
 						if ( e.children_d.length ) {
-							data.children_d = data.children_d.concat( e.children_d );
+							data.children_d = data.children_d.concat(
+								e.children_d
+							);
 						}
 					}.bind( this )
 				);
@@ -2680,7 +2996,11 @@
 			if ( d && d.data && d.data.jstree && d.data.jstree.icon ) {
 				tmp.icon = d.data.jstree.icon;
 			}
-			if ( tmp.icon === undefined || tmp.icon === null || tmp.icon === '' ) {
+			if (
+				tmp.icon === undefined ||
+				tmp.icon === null ||
+				tmp.icon === ''
+			) {
 				tmp.icon = true;
 			}
 			if ( d && d.data ) {
@@ -2724,7 +3044,11 @@
 			}
 			m[ tmp.id ] = tmp;
 			for ( i = 0, j = tmp.children.length; i < j; i++ ) {
-				c = this._parse_model_from_flat_json( m[ tmp.children[ i ] ], tmp.id, ps );
+				c = this._parse_model_from_flat_json(
+					m[ tmp.children[ i ] ],
+					tmp.id,
+					ps
+				);
 				e = m[ c ];
 				tmp.children_d.push( c );
 				if ( e.children_d.length ) {
@@ -2772,7 +3096,10 @@
 			tmp = {
 				id: false,
 				text: typeof d === 'string' ? d : '',
-				icon: typeof d === 'object' && d.icon !== undefined ? d.icon : true,
+				icon:
+					typeof d === 'object' && d.icon !== undefined
+						? d.icon
+						: true,
 				parent: p,
 				parents: ps,
 				children: [],
@@ -2797,7 +3124,11 @@
 			if ( d && d.data && d.data.jstree && d.data.jstree.icon ) {
 				tmp.icon = d.data.jstree.icon;
 			}
-			if ( tmp.icon === undefined || tmp.icon === null || tmp.icon === '' ) {
+			if (
+				tmp.icon === undefined ||
+				tmp.icon === null ||
+				tmp.icon === ''
+			) {
 				tmp.icon = true;
 			}
 			if ( d && d.data ) {
@@ -2842,7 +3173,11 @@
 			}
 			if ( d && d.children && d.children.length ) {
 				for ( i = 0, j = d.children.length; i < j; i++ ) {
-					c = this._parse_model_from_json( d.children[ i ], tmp.id, ps );
+					c = this._parse_model_from_json(
+						d.children[ i ],
+						tmp.id,
+						ps
+					);
 					e = m[ c ];
 					tmp.children.push( c );
 					if ( e.children_d.length ) {
@@ -2881,7 +3216,11 @@
 				j,
 				fe = this._data.core.focused;
 			for ( i = 0, j = nodes.length; i < j; i++ ) {
-				tmp = this.redraw_node( nodes[ i ], true, this._model.force_full_redraw );
+				tmp = this.redraw_node(
+					nodes[ i ],
+					true,
+					this._model.force_full_redraw
+				);
 				if ( tmp && this._model.force_full_redraw ) {
 					f.appendChild( tmp );
 				}
@@ -2897,7 +3236,8 @@
 				if (
 					tmp &&
 					tmp.length &&
-					tmp.children( '.jstree-anchor' )[ 0 ] !== document.activeElement
+					tmp.children( '.jstree-anchor' )[ 0 ] !==
+						document.activeElement
 				) {
 					tmp.children( '.jstree-anchor' ).trigger( 'focus' );
 				} else {
@@ -2959,7 +3299,9 @@
 				k.setAttribute( 'role', 'group' );
 				k.className = 'jstree-children';
 				for ( i = 0, j = obj.children.length; i < j; i++ ) {
-					k.appendChild( this.redraw_node( obj.children[ i ], true, true ) );
+					k.appendChild(
+						this.redraw_node( obj.children[ i ], true, true )
+					);
 				}
 				node.appendChild( k );
 			}
@@ -3006,7 +3348,9 @@
 								? '\\3' +
 									obj.id[ 0 ] +
 									' ' +
-									obj.id.substr( 1 ).replace( $.jstree.idregex, '\\$&' )
+									obj.id
+										.substr( 1 )
+										.replace( $.jstree.idregex, '\\$&' )
 								: obj.id.replace( $.jstree.idregex, '\\$&' ) )
 					); //, this.element);
 			if ( ! node ) {
@@ -3016,16 +3360,25 @@
 					par =
 						obj.parent !== $.jstree.root
 							? $(
-									'#' + obj.parent.replace( $.jstree.idregex, '\\$&' ),
+									'#' +
+										obj.parent.replace(
+											$.jstree.idregex,
+											'\\$&'
+										),
 									this.element
 								)[ 0 ]
 							: null;
-					if ( par !== null && ( ! par || ! m[ obj.parent ].state.opened ) ) {
+					if (
+						par !== null &&
+						( ! par || ! m[ obj.parent ].state.opened )
+					) {
 						return false;
 					}
 					ind = $.inArray(
 						obj.id,
-						par === null ? m[ $.jstree.root ].children : m[ obj.parent ].children
+						par === null
+							? m[ $.jstree.root ].children
+							: m[ obj.parent ].children
 					);
 				}
 			} else {
@@ -3048,7 +3401,9 @@
 				if ( ! deep ) {
 					old = node.children( '.jstree-children' )[ 0 ];
 				}
-				f = node.children( '.jstree-anchor' )[ 0 ] === document.activeElement;
+				f =
+					node.children( '.jstree-anchor' )[ 0 ] ===
+					document.activeElement;
 				node.remove();
 				//node = d.createElement('LI');
 				//node = node[0];
@@ -3072,8 +3427,14 @@
 			if ( ! obj.a_attr.id ) {
 				obj.a_attr.id = obj.id + '_anchor';
 			}
-			node.childNodes[ 1 ].setAttribute( 'aria-selected', !! obj.state.selected );
-			node.childNodes[ 1 ].setAttribute( 'aria-level', obj.parents.length );
+			node.childNodes[ 1 ].setAttribute(
+				'aria-selected',
+				!! obj.state.selected
+			);
+			node.childNodes[ 1 ].setAttribute(
+				'aria-level',
+				obj.parents.length
+			);
 			if ( this.settings.core.compute_elements_positions ) {
 				node.childNodes[ 1 ].setAttribute(
 					'aria-setsize',
@@ -3094,13 +3455,19 @@
 					break;
 				}
 			}
-			if ( obj.parent !== null && m[ obj.parent ] && ! obj.state.hidden ) {
+			if (
+				obj.parent !== null &&
+				m[ obj.parent ] &&
+				! obj.state.hidden
+			) {
 				i = $.inArray( obj.id, m[ obj.parent ].children );
 				last_sibling = obj.id;
 				if ( i !== -1 ) {
 					i++;
 					for ( j = m[ obj.parent ].children.length; i < j; i++ ) {
-						if ( ! m[ m[ obj.parent ].children[ i ] ].state.hidden ) {
+						if (
+							! m[ m[ obj.parent ].children[ i ] ].state.hidden
+						) {
 							last_sibling = m[ obj.parent ].children[ i ];
 						}
 						if ( last_sibling !== obj.id ) {
@@ -3119,7 +3486,10 @@
 			if ( obj.state.loaded && ! has_children ) {
 				c += ' jstree-leaf';
 			} else {
-				c += obj.state.opened && obj.state.loaded ? ' jstree-open' : ' jstree-closed';
+				c +=
+					obj.state.opened && obj.state.loaded
+						? ' jstree-open'
+						: ' jstree-closed';
 				node.childNodes[ 1 ].setAttribute(
 					'aria-expanded',
 					obj.state.opened && obj.state.loaded
@@ -3150,21 +3520,30 @@
 			}
 			if ( ( obj.icon && obj.icon !== true ) || obj.icon === false ) {
 				if ( obj.icon === false ) {
-					node.childNodes[ 1 ].childNodes[ 0 ].className += ' jstree-themeicon-hidden';
-				} else if ( obj.icon.indexOf( '/' ) === -1 && obj.icon.indexOf( '.' ) === -1 ) {
+					node.childNodes[ 1 ].childNodes[ 0 ].className +=
+						' jstree-themeicon-hidden';
+				} else if (
+					obj.icon.indexOf( '/' ) === -1 &&
+					obj.icon.indexOf( '.' ) === -1
+				) {
 					node.childNodes[ 1 ].childNodes[ 0 ].className +=
 						' ' + obj.icon + ' jstree-themeicon-custom';
 				} else {
 					node.childNodes[ 1 ].childNodes[ 0 ].style.backgroundImage =
 						'url("' + obj.icon + '")';
-					node.childNodes[ 1 ].childNodes[ 0 ].style.backgroundPosition = 'center center';
-					node.childNodes[ 1 ].childNodes[ 0 ].style.backgroundSize = 'auto';
-					node.childNodes[ 1 ].childNodes[ 0 ].className += ' jstree-themeicon-custom';
+					node.childNodes[ 1 ].childNodes[ 0 ].style.backgroundPosition =
+						'center center';
+					node.childNodes[ 1 ].childNodes[ 0 ].style.backgroundSize =
+						'auto';
+					node.childNodes[ 1 ].childNodes[ 0 ].className +=
+						' jstree-themeicon-custom';
 				}
 			}
 
 			if ( this.settings.core.force_text ) {
-				node.childNodes[ 1 ].appendChild( d.createTextNode( obj.text ) );
+				node.childNodes[ 1 ].appendChild(
+					d.createTextNode( obj.text )
+				);
 			} else {
 				node.childNodes[ 1 ].innerHTML += obj.text;
 			}
@@ -3179,7 +3558,9 @@
 				k.setAttribute( 'role', 'group' );
 				k.className = 'jstree-children';
 				for ( i = 0, j = obj.children.length; i < j; i++ ) {
-					k.appendChild( this.redraw_node( obj.children[ i ], deep, true ) );
+					k.appendChild(
+						this.redraw_node( obj.children[ i ], deep, true )
+					);
 				}
 				node.appendChild( k );
 			}
@@ -3195,7 +3576,9 @@
 					if (
 						par.childNodes[ i ] &&
 						par.childNodes[ i ].className &&
-						par.childNodes[ i ].className.indexOf( 'jstree-children' ) !== -1
+						par.childNodes[ i ].className.indexOf(
+							'jstree-children'
+						) !== -1
 					) {
 						tmp = par.childNodes[ i ];
 						break;
@@ -3254,7 +3637,10 @@
 			if ( ! obj || obj.id === $.jstree.root ) {
 				return false;
 			}
-			animation = animation === undefined ? this.settings.core.animation : animation;
+			animation =
+				animation === undefined
+					? this.settings.core.animation
+					: animation;
 			if ( ! this.is_closed( obj ) ) {
 				if ( callback ) {
 					callback.call( this, obj, false );
@@ -3281,12 +3667,17 @@
 				d = this.get_node( obj, true );
 				t = this;
 				if ( d.length ) {
-					if ( animation && d.children( '.jstree-children' ).length ) {
+					if (
+						animation &&
+						d.children( '.jstree-children' ).length
+					) {
 						d.children( '.jstree-children' ).stop( true, true );
 					}
 					if (
 						obj.children.length &&
-						! this._firstChild( d.children( '.jstree-children' )[ 0 ] )
+						! this._firstChild(
+							d.children( '.jstree-children' )[ 0 ]
+						)
 					) {
 						this.draw_children( obj );
 						//d = this.get_node(obj, true);
@@ -3297,7 +3688,10 @@
 							'jstree-closed',
 							'jstree-open'
 						);
-						d[ 0 ].childNodes[ 1 ].setAttribute( 'aria-expanded', true );
+						d[ 0 ].childNodes[ 1 ].setAttribute(
+							'aria-expanded',
+							true
+						);
 					} else {
 						this.trigger( 'before_open', { node: obj } );
 						d.children( '.jstree-children' )
@@ -3369,7 +3763,10 @@
 					this.open_node( p[ i ], false, 0 );
 				}
 			}
-			return $( '#' + obj.id.replace( $.jstree.idregex, '\\$&' ), this.element );
+			return $(
+				'#' + obj.id.replace( $.jstree.idregex, '\\$&' ),
+				this.element
+			);
 		},
 		/**
 		 * closes a node, hiding its children
@@ -3394,7 +3791,10 @@
 			if ( this.is_closed( obj ) ) {
 				return false;
 			}
-			animation = animation === undefined ? this.settings.core.animation : animation;
+			animation =
+				animation === undefined
+					? this.settings.core.animation
+					: animation;
 			t = this;
 			d = this.get_node( obj, true );
 
@@ -3416,8 +3816,14 @@
 				this.trigger( 'after_close', { node: obj } );
 			} else {
 				if ( ! animation ) {
-					d[ 0 ].className = d[ 0 ].className.replace( 'jstree-open', 'jstree-closed' );
-					d.children( '.jstree-anchor' ).attr( 'aria-expanded', false );
+					d[ 0 ].className = d[ 0 ].className.replace(
+						'jstree-open',
+						'jstree-closed'
+					);
+					d.children( '.jstree-anchor' ).attr(
+						'aria-expanded',
+						false
+					);
 					d.children( '.jstree-children' ).remove();
 					this.trigger( 'after_close', { node: obj } );
 				} else {
@@ -3479,14 +3885,21 @@
 				return false;
 			}
 			var dom =
-					obj.id === $.jstree.root ? this.get_container_ul() : this.get_node( obj, true ),
+					obj.id === $.jstree.root
+						? this.get_container_ul()
+						: this.get_node( obj, true ),
 				i,
 				j,
 				_this;
 			if ( ! dom.length ) {
 				for ( i = 0, j = obj.children_d.length; i < j; i++ ) {
-					if ( this.is_closed( this._model.data[ obj.children_d[ i ] ] ) ) {
-						this._model.data[ obj.children_d[ i ] ].state.opened = true;
+					if (
+						this.is_closed(
+							this._model.data[ obj.children_d[ i ] ]
+						)
+					) {
+						this._model.data[ obj.children_d[ i ] ].state.opened =
+							true;
 					}
 				}
 				return this.trigger( 'open_all', { node: obj } );
@@ -3514,7 +3927,9 @@
 				 * @name open_all.jstree
 				 * @param {Object} node the opened node
 				 */
-				this.trigger( 'open_all', { node: this.get_node( original_obj ) } );
+				this.trigger( 'open_all', {
+					node: this.get_node( original_obj ),
+				} );
 			}
 		},
 		/**
@@ -3533,7 +3948,9 @@
 				return false;
 			}
 			var dom =
-					obj.id === $.jstree.root ? this.get_container_ul() : this.get_node( obj, true ),
+					obj.id === $.jstree.root
+						? this.get_container_ul()
+						: this.get_node( obj, true ),
 				_this = this,
 				i,
 				j;
@@ -3725,7 +4142,11 @@
 				m = this._model.data,
 				ids = [];
 			for ( i in m ) {
-				if ( m.hasOwnProperty( i ) && i !== $.jstree.root && ! m[ i ].state.hidden ) {
+				if (
+					m.hasOwnProperty( i ) &&
+					i !== $.jstree.root &&
+					! m[ i ].state.hidden
+				) {
 					m[ i ].state.hidden = true;
 					ids.push( i );
 				}
@@ -3753,7 +4174,11 @@
 				m = this._model.data,
 				ids = [];
 			for ( i in m ) {
-				if ( m.hasOwnProperty( i ) && i !== $.jstree.root && m[ i ].state.hidden ) {
+				if (
+					m.hasOwnProperty( i ) &&
+					i !== $.jstree.root &&
+					m[ i ].state.hidden
+				) {
 					m[ i ].state.hidden = false;
 					ids.push( i );
 				}
@@ -3789,15 +4214,24 @@
 
 			// ensure last_clicked is still in the DOM, make it fresh (maybe it was moved?) and make sure it is still selected, if not - make last_clicked the last selected node
 			this._data.core.last_clicked =
-				this._data.core.last_clicked && this._data.core.last_clicked.id !== undefined
+				this._data.core.last_clicked &&
+				this._data.core.last_clicked.id !== undefined
 					? this.get_node( this._data.core.last_clicked.id )
 					: null;
-			if ( this._data.core.last_clicked && ! this._data.core.last_clicked.state.selected ) {
+			if (
+				this._data.core.last_clicked &&
+				! this._data.core.last_clicked.state.selected
+			) {
 				this._data.core.last_clicked = null;
 			}
-			if ( ! this._data.core.last_clicked && this._data.core.selected.length ) {
+			if (
+				! this._data.core.last_clicked &&
+				this._data.core.selected.length
+			) {
 				this._data.core.last_clicked = this.get_node(
-					this._data.core.selected[ this._data.core.selected.length - 1 ]
+					this._data.core.selected[
+						this._data.core.selected.length - 1
+					]
 				);
 			}
 
@@ -3807,7 +4241,8 @@
 				( e.shiftKey &&
 					( ! this._data.core.last_clicked ||
 						! this.get_parent( obj ) ||
-						this.get_parent( obj ) !== this._data.core.last_clicked.parent ) )
+						this.get_parent( obj ) !==
+							this._data.core.last_clicked.parent ) )
 			) {
 				if (
 					! this.settings.core.multiple &&
@@ -3830,7 +4265,9 @@
 				if ( e.shiftKey ) {
 					var o = this.get_node( obj ).id,
 						l = this._data.core.last_clicked.id,
-						p = this.get_node( this._data.core.last_clicked.parent ).children,
+						p = this.get_node(
+							this._data.core.last_clicked.parent
+						).children,
 						c = false,
 						i,
 						j;
@@ -3879,7 +4316,10 @@
 			 * @param {Object} node
 			 * @param {Object} event the ooriginal event (if any) which triggered the call (may be an empty object)
 			 */
-			this.trigger( 'activate_node', { node: this.get_node( obj ), event: e } );
+			this.trigger( 'activate_node', {
+				node: this.get_node( obj ),
+				event: e,
+			} );
 		},
 		/**
 		 * applies the hover state on a node, called when a node is hovered by the user. Used internally.
@@ -3890,7 +4330,11 @@
 		 */
 		hover_node: function ( obj ) {
 			obj = this.get_node( obj, true );
-			if ( ! obj || ! obj.length || obj.children( '.jstree-hovered' ).length ) {
+			if (
+				! obj ||
+				! obj.length ||
+				obj.children( '.jstree-hovered' ).length
+			) {
 				return false;
 			}
 			var o = this.element.find( '.jstree-hovered' ),
@@ -3920,7 +4364,11 @@
 		 */
 		dehover_node: function ( obj ) {
 			obj = this.get_node( obj, true );
-			if ( ! obj || ! obj.length || ! obj.children( '.jstree-hovered' ).length ) {
+			if (
+				! obj ||
+				! obj.length ||
+				! obj.children( '.jstree-hovered' ).length
+			) {
 				return false;
 			}
 			obj.children( '.jstree-anchor' ).removeClass( 'jstree-hovered' );
@@ -3945,7 +4393,12 @@
 			if ( $.vakata.is_array( obj ) ) {
 				obj = obj.slice();
 				for ( t1 = 0, t2 = obj.length; t1 < t2; t1++ ) {
-					this.select_node( obj[ t1 ], supress_event, prevent_open, e );
+					this.select_node(
+						obj[ t1 ],
+						supress_event,
+						prevent_open,
+						e
+					);
 				}
 				return true;
 			}
@@ -4062,10 +4515,13 @@
 			var tmp = this._data.core.selected.concat( [] ),
 				i,
 				j;
-			this._data.core.selected = this._model.data[ $.jstree.root ].children_d.concat();
+			this._data.core.selected =
+				this._model.data[ $.jstree.root ].children_d.concat();
 			for ( i = 0, j = this._data.core.selected.length; i < j; i++ ) {
 				if ( this._model.data[ this._data.core.selected[ i ] ] ) {
-					this._model.data[ this._data.core.selected[ i ] ].state.selected = true;
+					this._model.data[
+						this._data.core.selected[ i ]
+					].state.selected = true;
 				}
 			}
 			this.redraw( true );
@@ -4075,7 +4531,9 @@
 			 * @name select_all.jstree
 			 * @param {Array} selected the current selection
 			 */
-			this.trigger( 'select_all', { selected: this._data.core.selected } );
+			this.trigger( 'select_all', {
+				selected: this._data.core.selected,
+			} );
 			if ( ! supress_event ) {
 				this.trigger( 'changed', {
 					action: 'select_all',
@@ -4096,7 +4554,9 @@
 				j;
 			for ( i = 0, j = this._data.core.selected.length; i < j; i++ ) {
 				if ( this._model.data[ this._data.core.selected[ i ] ] ) {
-					this._model.data[ this._data.core.selected[ i ] ].state.selected = false;
+					this._model.data[
+						this._data.core.selected[ i ]
+					].state.selected = false;
 				}
 			}
 			this._data.core.selected = [];
@@ -4111,7 +4571,10 @@
 			 * @param {Object} node the previous selection
 			 * @param {Array} selected the current selection
 			 */
-			this.trigger( 'deselect_all', { selected: this._data.core.selected, node: tmp } );
+			this.trigger( 'deselect_all', {
+				selected: this._data.core.selected,
+				node: tmp,
+			} );
 			if ( ! supress_event ) {
 				this.trigger( 'changed', {
 					action: 'deselect_all',
@@ -4289,31 +4752,46 @@
 							delete state.core.loaded;
 							this.set_state( state, callback );
 						} else {
-							this._load_nodes( state.core.loaded, function ( nodes ) {
-								delete state.core.loaded;
-								this.set_state( state, callback );
-							} );
+							this._load_nodes(
+								state.core.loaded,
+								function ( nodes ) {
+									delete state.core.loaded;
+									this.set_state( state, callback );
+								}
+							);
 						}
 						return false;
 					}
 					if ( state.core.open ) {
-						if ( ! $.vakata.is_array( state.core.open ) || ! state.core.open.length ) {
+						if (
+							! $.vakata.is_array( state.core.open ) ||
+							! state.core.open.length
+						) {
 							delete state.core.open;
 							this.set_state( state, callback );
 						} else {
-							this._load_nodes( state.core.open, function ( nodes ) {
-								this.open_node( nodes, false, 0 );
-								delete state.core.open;
-								this.set_state( state, callback );
-							} );
+							this._load_nodes(
+								state.core.open,
+								function ( nodes ) {
+									this.open_node( nodes, false, 0 );
+									delete state.core.open;
+									this.set_state( state, callback );
+								}
+							);
 						}
 						return false;
 					}
 					if ( state.core.scroll ) {
-						if ( state.core.scroll && state.core.scroll.left !== undefined ) {
+						if (
+							state.core.scroll &&
+							state.core.scroll.left !== undefined
+						) {
 							this.element.scrollLeft( state.core.scroll.left );
 						}
-						if ( state.core.scroll && state.core.scroll.top !== undefined ) {
+						if (
+							state.core.scroll &&
+							state.core.scroll.top !== undefined
+						) {
 							this.element.scrollTop( state.core.scroll.top );
 						}
 						delete state.core.scroll;
@@ -4325,7 +4803,10 @@
 						if (
 							state.core.initial_selection === undefined ||
 							state.core.initial_selection ===
-								this._data.core.selected.concat( [] ).sort().join( ',' )
+								this._data.core.selected
+									.concat( [] )
+									.sort()
+									.join( ',' )
 						) {
 							this.deselect_all();
 							$.each( state.core.selected, function ( i, v ) {
@@ -4377,9 +4858,13 @@
 		 * @trigger refresh.jstree
 		 */
 		refresh: function ( skip_loading, forget_state ) {
-			this._data.core.state = forget_state === true ? {} : this.get_state();
+			this._data.core.state =
+				forget_state === true ? {} : this.get_state();
 			if ( forget_state && $.vakata.is_function( forget_state ) ) {
-				this._data.core.state = forget_state.call( this, this._data.core.state );
+				this._data.core.state = forget_state.call(
+					this,
+					this._data.core.state
+				);
 			}
 			this._cnt = 0;
 			this._model.data = {};
@@ -4409,7 +4894,10 @@
 						this.get_string( 'Loading ...' ) +
 						'</a></li></ul>'
 				);
-				this.element.attr( 'aria-activedescendant', 'j' + this._id + '_loading' );
+				this.element.attr(
+					'aria-activedescendant',
+					'j' + this._id + '_loading'
+				);
 			}
 			this.load_node( $.jstree.root, function ( o, s ) {
 				if ( s ) {
@@ -4420,14 +4908,17 @@
 							this._firstChild( this.get_container_ul()[ 0 ] ).id
 						);
 					}
-					this.set_state( $.extend( true, {}, this._data.core.state ), function () {
-						/**
-						 * triggered when a `refresh` call completes
-						 * @event
-						 * @name refresh.jstree
-						 */
-						this.trigger( 'refresh' );
-					} );
+					this.set_state(
+						$.extend( true, {}, this._data.core.state ),
+						function () {
+							/**
+							 * triggered when a `refresh` call completes
+							 * @event
+							 * @name refresh.jstree
+							 */
+							this.trigger( 'refresh' );
+						}
+					);
 				}
 				this._data.core.state = null;
 			} );
@@ -4493,7 +4984,9 @@
 				old = obj.id;
 			id = id.toString();
 			// update parents (replace current ID with new one in children and children_d)
-			m[ obj.parent ].children[ $.inArray( obj.id, m[ obj.parent ].children ) ] = id;
+			m[ obj.parent ].children[
+				$.inArray( obj.id, m[ obj.parent ].children )
+			] = id;
 			for ( i = 0, j = obj.parents.length; i < j; i++ ) {
 				m[ obj.parents[ i ] ].children_d[
 					$.inArray( obj.id, m[ obj.parents[ i ] ].children_d )
@@ -4612,7 +5105,11 @@
 					data:
 						options && options.no_data
 							? false
-							: $.extend( true, $.vakata.is_array( obj.data ) ? [] : {}, obj.data ),
+							: $.extend(
+									true,
+									$.vakata.is_array( obj.data ) ? [] : {},
+									obj.data
+								),
 					//( this.get_node(obj, true).length ? this.get_node(obj, true).data() : obj.data ),
 				},
 				i,
@@ -4654,11 +5151,17 @@
 					if ( options && options.flat ) {
 						this.get_json( obj.children[ i ], options, flat );
 					} else {
-						tmp.children.push( this.get_json( obj.children[ i ], options ) );
+						tmp.children.push(
+							this.get_json( obj.children[ i ], options )
+						);
 					}
 				}
 			}
-			return options && options.flat ? flat : obj.id === $.jstree.root ? tmp.children : tmp;
+			return options && options.flat
+				? flat
+				: obj.id === $.jstree.root
+					? tmp.children
+					: tmp;
 		},
 		/**
 		 * create a new node (do not confuse with load_node)
@@ -4741,13 +5244,20 @@
 				node.id = true;
 			}
 			if ( ! this.check( 'create_node', node, par, pos ) ) {
-				this.settings.core.error.call( this, this._data.core.last_error );
+				this.settings.core.error.call(
+					this,
+					this._data.core.last_error
+				);
 				return false;
 			}
 			if ( node.id === true ) {
 				delete node.id;
 			}
-			node = this._parse_model_from_json( node, par.id, par.parents.concat() );
+			node = this._parse_model_from_json(
+				node,
+				par.id,
+				par.parents.concat()
+			);
 			if ( ! node ) {
 				return false;
 			}
@@ -4760,7 +5270,9 @@
 			par.children_d = par.children_d.concat( dpc );
 			for ( i = 0, j = par.parents.length; i < j; i++ ) {
 				this._model.data[ par.parents[ i ] ].children_d =
-					this._model.data[ par.parents[ i ] ].children_d.concat( dpc );
+					this._model.data[ par.parents[ i ] ].children_d.concat(
+						dpc
+					);
 			}
 			node = tmp;
 			tmp = [];
@@ -4811,8 +5323,13 @@
 				return false;
 			}
 			old = obj.text;
-			if ( ! this.check( 'rename_node', obj, this.get_parent( obj ), val ) ) {
-				this.settings.core.error.call( this, this._data.core.last_error );
+			if (
+				! this.check( 'rename_node', obj, this.get_parent( obj ), val )
+			) {
+				this.settings.core.error.call(
+					this,
+					this._data.core.last_error
+				);
 				return false;
 			}
 			this.set_text( obj, val ); // .apply(this, Array.prototype.slice.call(arguments))
@@ -4851,7 +5368,10 @@
 			pos = $.inArray( obj.id, par.children );
 			c = false;
 			if ( ! this.check( 'delete_node', obj, par, pos ) ) {
-				this.settings.core.error.call( this, this._data.core.last_error );
+				this.settings.core.error.call(
+					this,
+					this._data.core.last_error
+				);
 				return false;
 			}
 			if ( pos !== -1 ) {
@@ -4860,12 +5380,13 @@
 			tmp = obj.children_d.concat( [] );
 			tmp.push( obj.id );
 			for ( i = 0, j = obj.parents.length; i < j; i++ ) {
-				this._model.data[ obj.parents[ i ] ].children_d = $.vakata.array_filter(
-					this._model.data[ obj.parents[ i ] ].children_d,
-					function ( v ) {
-						return $.inArray( v, tmp ) === -1;
-					}
-				);
+				this._model.data[ obj.parents[ i ] ].children_d =
+					$.vakata.array_filter(
+						this._model.data[ obj.parents[ i ] ].children_d,
+						function ( v ) {
+							return $.inArray( v, tmp ) === -1;
+						}
+					);
 			}
 			for ( k = 0, l = tmp.length; k < l; k++ ) {
 				if ( this._model.data[ tmp[ k ] ].state.selected ) {
@@ -4906,12 +5427,17 @@
 				lft = this.element[ 0 ].scrollLeft;
 				if ( par.id === $.jstree.root ) {
 					if ( this._model.data[ $.jstree.root ].children[ 0 ] ) {
-						this.get_node( this._model.data[ $.jstree.root ].children[ 0 ], true )
+						this.get_node(
+							this._model.data[ $.jstree.root ].children[ 0 ],
+							true
+						)
 							.children( '.jstree-anchor' )
 							.trigger( 'focus' );
 					}
 				} else {
-					this.get_node( par, true ).children( '.jstree-anchor' ).trigger( 'focus' );
+					this.get_node( par, true )
+						.children( '.jstree-anchor' )
+						.trigger( 'focus' );
 				}
 				this.element[ 0 ].scrollTop = top;
 				this.element[ 0 ].scrollLeft = lft;
@@ -4933,7 +5459,9 @@
 		check: function ( chk, obj, par, pos, more ) {
 			obj = obj && obj.id ? obj : this.get_node( obj );
 			par = par && par.id ? par : this.get_node( par );
-			var tmp = chk.match( /^(move_node|copy_node|create_node)$/i ) ? par : obj,
+			var tmp = chk.match( /^(move_node|copy_node|create_node)$/i )
+					? par
+					: obj,
 				chc = this.settings.core.check_callback;
 			if ( chk === 'move_node' || chk === 'copy_node' ) {
 				if (
@@ -4958,7 +5486,8 @@
 				if (
 					( ! more || ! more.is_multi ) &&
 					( obj.id === par.id ||
-						( chk === 'move_node' && $.inArray( obj.id, par.children ) === pos ) ||
+						( chk === 'move_node' &&
+							$.inArray( obj.id, par.children ) === pos ) ||
 						$.inArray( par.id, obj.children_d ) !== -1 )
 				) {
 					this._data.core.last_error = {
@@ -4982,7 +5511,8 @@
 			if (
 				tmp &&
 				tmp.functions &&
-				( tmp.functions[ chk ] === false || tmp.functions[ chk ] === true )
+				( tmp.functions[ chk ] === false ||
+					tmp.functions[ chk ] === true )
 			) {
 				if ( tmp.functions[ chk ] === false ) {
 					this._data.core.last_error = {
@@ -5010,7 +5540,9 @@
 					error: 'check',
 					plugin: 'core',
 					id: 'core_03',
-					reason: 'User config for core.check_callback prevents function: ' + chk,
+					reason:
+						'User config for core.check_callback prevents function: ' +
+						chk,
 					data: JSON.stringify( {
 						chk: chk,
 						pos: pos,
@@ -5042,8 +5574,29 @@
 		 * @param  {Boolean} instance internal parameter indicating if the node comes from another instance
 		 * @trigger move_node.jstree
 		 */
-		move_node: function ( obj, par, pos, callback, is_loaded, skip_redraw, origin ) {
-			var t1, t2, old_par, old_pos, new_par, old_ins, is_multi, dpc, tmp, i, j, k, l, p;
+		move_node: function (
+			obj,
+			par,
+			pos,
+			callback,
+			is_loaded,
+			skip_redraw,
+			origin
+		) {
+			var t1,
+				t2,
+				old_par,
+				old_pos,
+				new_par,
+				old_ins,
+				is_multi,
+				dpc,
+				tmp,
+				i,
+				j,
+				k,
+				l,
+				p;
 
 			par = this.get_node( par );
 			pos = pos === undefined ? 0 : pos;
@@ -5056,7 +5609,15 @@
 				! this.is_loaded( par )
 			) {
 				return this.load_node( par, function () {
-					this.move_node( obj, par, pos, callback, true, false, origin );
+					this.move_node(
+						obj,
+						par,
+						pos,
+						callback,
+						true,
+						false,
+						origin
+					);
 				} );
 			}
 
@@ -5093,7 +5654,8 @@
 
 			old_par = ( obj.parent || $.jstree.root ).toString();
 			new_par =
-				! pos.toString().match( /^(before|after)$/ ) || par.id === $.jstree.root
+				! pos.toString().match( /^(before|after)$/ ) ||
+				par.id === $.jstree.root
 					? par
 					: this.get_node( par.parent );
 			old_ins = origin
@@ -5108,7 +5670,10 @@
 				old_par &&
 				old_ins._model.data[ old_par ] &&
 				old_ins._model.data[ old_par ].children
-					? $.inArray( obj.id, old_ins._model.data[ old_par ].children )
+					? $.inArray(
+							obj.id,
+							old_ins._model.data[ old_par ].children
+						)
 					: -1;
 			if ( old_ins && old_ins._id ) {
 				obj = old_ins._model.data[ obj.id ];
@@ -5116,7 +5681,15 @@
 
 			if ( is_multi ) {
 				if (
-					( tmp = this.copy_node( obj, par, pos, callback, is_loaded, false, origin ) )
+					( tmp = this.copy_node(
+						obj,
+						par,
+						pos,
+						callback,
+						is_loaded,
+						false,
+						origin
+					) )
 				) {
 					if ( old_ins ) {
 						old_ins.delete_node( obj );
@@ -5161,11 +5734,15 @@
 				! this.check( 'move_node', obj, new_par, pos, {
 					core: true,
 					origin: origin,
-					is_multi: old_ins && old_ins._id && old_ins._id !== this._id,
+					is_multi:
+						old_ins && old_ins._id && old_ins._id !== this._id,
 					is_foreign: ! old_ins || ! old_ins._id,
 				} )
 			) {
-				this.settings.core.error.call( this, this._data.core.last_error );
+				this.settings.core.error.call(
+					this,
+					this._data.core.last_error
+				);
 				return false;
 			}
 			if ( obj.parent === new_par.id ) {
@@ -5199,15 +5776,18 @@
 					}
 					old_ins._model.data[ obj.parents[ i ] ].children_d = dpc;
 				}
-				old_ins._model.data[ old_par ].children = $.vakata.array_remove_item(
-					old_ins._model.data[ old_par ].children,
-					obj.id
-				);
+				old_ins._model.data[ old_par ].children =
+					$.vakata.array_remove_item(
+						old_ins._model.data[ old_par ].children,
+						obj.id
+					);
 
 				// insert into new parent and up
 				for ( i = 0, j = new_par.parents.length; i < j; i++ ) {
 					this._model.data[ new_par.parents[ i ] ].children_d =
-						this._model.data[ new_par.parents[ i ] ].children_d.concat( tmp );
+						this._model.data[
+							new_par.parents[ i ]
+						].children_d.concat( tmp );
 				}
 				dpc = [];
 				for ( i = 0, j = new_par.children.length; i < j; i++ ) {
@@ -5216,7 +5796,9 @@
 				dpc[ pos ] = obj.id;
 				new_par.children = dpc;
 				new_par.children_d.push( obj.id );
-				new_par.children_d = new_par.children_d.concat( obj.children_d );
+				new_par.children_d = new_par.children_d.concat(
+					obj.children_d
+				);
 
 				// update object
 				obj.parent = new_par.id;
@@ -5228,16 +5810,21 @@
 				// update object children
 				tmp = tmp.concat();
 				for ( i = 0, j = obj.children_d.length; i < j; i++ ) {
-					this._model.data[ obj.children_d[ i ] ].parents = this._model.data[
-						obj.children_d[ i ]
-					].parents.slice( 0, p * -1 );
+					this._model.data[ obj.children_d[ i ] ].parents =
+						this._model.data[ obj.children_d[ i ] ].parents.slice(
+							0,
+							p * -1
+						);
 					Array.prototype.push.apply(
 						this._model.data[ obj.children_d[ i ] ].parents,
 						tmp
 					);
 				}
 
-				if ( old_par === $.jstree.root || new_par.id === $.jstree.root ) {
+				if (
+					old_par === $.jstree.root ||
+					new_par.id === $.jstree.root
+				) {
 					this._model.force_full_redraw = true;
 				}
 				if ( ! this._model.force_full_redraw ) {
@@ -5289,8 +5876,26 @@
 		 * @param  {Boolean} instance internal parameter indicating if the node comes from another instance
 		 * @trigger model.jstree copy_node.jstree
 		 */
-		copy_node: function ( obj, par, pos, callback, is_loaded, skip_redraw, origin ) {
-			var t1, t2, dpc, tmp, i, j, node, old_par, new_par, old_ins, is_multi;
+		copy_node: function (
+			obj,
+			par,
+			pos,
+			callback,
+			is_loaded,
+			skip_redraw,
+			origin
+		) {
+			var t1,
+				t2,
+				dpc,
+				tmp,
+				i,
+				j,
+				node,
+				old_par,
+				new_par,
+				old_ins,
+				is_multi;
 
 			par = this.get_node( par );
 			pos = pos === undefined ? 0 : pos;
@@ -5303,7 +5908,15 @@
 				! this.is_loaded( par )
 			) {
 				return this.load_node( par, function () {
-					this.copy_node( obj, par, pos, callback, true, false, origin );
+					this.copy_node(
+						obj,
+						par,
+						pos,
+						callback,
+						true,
+						false,
+						origin
+					);
 				} );
 			}
 
@@ -5339,7 +5952,8 @@
 
 			old_par = ( obj.parent || $.jstree.root ).toString();
 			new_par =
-				! pos.toString().match( /^(before|after)$/ ) || par.id === $.jstree.root
+				! pos.toString().match( /^(before|after)$/ ) ||
+				par.id === $.jstree.root
 					? par
 					: this.get_node( par.parent );
 			old_ins = origin
@@ -5388,15 +6002,23 @@
 				! this.check( 'copy_node', obj, new_par, pos, {
 					core: true,
 					origin: origin,
-					is_multi: old_ins && old_ins._id && old_ins._id !== this._id,
+					is_multi:
+						old_ins && old_ins._id && old_ins._id !== this._id,
 					is_foreign: ! old_ins || ! old_ins._id,
 				} )
 			) {
-				this.settings.core.error.call( this, this._data.core.last_error );
+				this.settings.core.error.call(
+					this,
+					this._data.core.last_error
+				);
 				return false;
 			}
 			node = old_ins
-				? old_ins.get_json( obj, { no_id: true, no_data: true, no_state: true } )
+				? old_ins.get_json( obj, {
+						no_id: true,
+						no_data: true,
+						no_state: true,
+					} )
 				: obj;
 			if ( ! node ) {
 				return false;
@@ -5404,7 +6026,11 @@
 			if ( node.id === true ) {
 				delete node.id;
 			}
-			node = this._parse_model_from_json( node, new_par.id, new_par.parents.concat() );
+			node = this._parse_model_from_json(
+				node,
+				new_par.id,
+				new_par.parents.concat()
+			);
 			if ( ! node ) {
 				return false;
 			}
@@ -5420,7 +6046,9 @@
 			// insert into new parent and up
 			for ( i = 0, j = new_par.parents.length; i < j; i++ ) {
 				this._model.data[ new_par.parents[ i ] ].children_d =
-					this._model.data[ new_par.parents[ i ] ].children_d.concat( dpc );
+					this._model.data[ new_par.parents[ i ] ].children_d.concat(
+						dpc
+					);
 			}
 			dpc = [];
 			for ( i = 0, j = new_par.children.length; i < j; i++ ) {
@@ -5469,7 +6097,10 @@
 					old_par &&
 					old_ins._model.data[ old_par ] &&
 					old_ins._model.data[ old_par ].children
-						? $.inArray( obj.id, old_ins._model.data[ old_par ].children )
+						? $.inArray(
+								obj.id,
+								old_ins._model.data[ old_par ].children
+							)
 						: -1,
 				is_multi: old_ins && old_ins._id && old_ins._id !== this._id,
 				is_foreign: ! old_ins || ! old_ins._id,
@@ -5591,7 +6222,17 @@
 			) {
 				return false;
 			}
-			if ( this[ ccp_mode ]( ccp_node, obj, pos, false, false, false, ccp_inst ) ) {
+			if (
+				this[ ccp_mode ](
+					ccp_node,
+					obj,
+					pos,
+					false,
+					false,
+					false,
+					ccp_inst
+				)
+			) {
 				/**
 				 * triggered when paste is invoked
 				 * @event
@@ -5600,7 +6241,11 @@
 				 * @param {Array} node the nodes in the buffer
 				 * @param {String} mode the performed operation - "copy_node" or "move_node"
 				 */
-				this.trigger( 'paste', { parent: obj.id, node: ccp_node, mode: ccp_mode } );
+				this.trigger( 'paste', {
+					parent: obj.id,
+					node: ccp_node,
+					mode: ccp_mode,
+				} );
 			}
 			ccp_node = false;
 			ccp_mode = false;
@@ -5645,11 +6290,15 @@
 				return false;
 			}
 			if ( ! this.check( 'edit', obj, this.get_parent( obj ) ) ) {
-				this.settings.core.error.call( this, this._data.core.last_error );
+				this.settings.core.error.call(
+					this,
+					this._data.core.last_error
+				);
 				return false;
 			}
 			tmp = obj;
-			default_text = typeof default_text === 'string' ? default_text : obj.text;
+			default_text =
+				typeof default_text === 'string' ? default_text : obj.text;
 			this.set_text( obj, '' );
 			obj = this._open_to( obj );
 			tmp.text = default_text;
@@ -5700,14 +6349,18 @@
 					h1.remove();
 					s.replaceWith( a );
 					s.remove();
-					t = f ? t : $( '<div></div>' ).append( $.parseHTML( t ) ).html();
+					t = f
+						? t
+						: $( '<div></div>' ).append( $.parseHTML( t ) ).html();
 					obj = this.get_node( obj );
 					this.set_text( obj, t );
 					nv = !! this.rename_node(
 						obj,
 						f
 							? $( '<div></div>' ).text( v ).text()
-							: $( '<div></div>' ).append( $.parseHTML( v ) ).html()
+							: $( '<div></div>' )
+									.append( $.parseHTML( v ) )
+									.html()
 					);
 					if ( ! nv ) {
 						this.set_text( obj, t ); // move this up? and fix #483
@@ -5718,7 +6371,9 @@
 							var node = this.get_node( tmp.id, true );
 							if ( node.length ) {
 								this._data.core.focused = tmp.id;
-								node.children( '.jstree-anchor' ).trigger( 'focus' );
+								node.children( '.jstree-anchor' ).trigger(
+									'focus'
+								);
 							}
 						}.bind( this ),
 						0
@@ -5757,7 +6412,9 @@
 					e.stopImmediatePropagation();
 				},
 				keyup: function ( e ) {
-					h2.width( Math.min( h1.text( 'pW' + this.value ).width(), w ) );
+					h2.width(
+						Math.min( h1.text( 'pW' + this.value ).width(), w )
+					);
 				},
 				keypress: function ( e ) {
 					if ( e.which === 13 ) {
@@ -5775,11 +6432,15 @@
 				letterSpacing: a.css( 'letterSpacing' ) || '',
 				wordSpacing: a.css( 'wordSpacing' ) || '',
 			};
-			s.attr( 'class', a.attr( 'class' ) ).append( a.contents().clone() ).append( h2 );
+			s.attr( 'class', a.attr( 'class' ) )
+				.append( a.contents().clone() )
+				.append( h2 );
 			a.replaceWith( s );
 			h1.css( fn );
 			h2.css( fn )
-				.width( Math.min( h1.text( 'pW' + h2[ 0 ].value ).width(), w ) )[ 0 ]
+				.width(
+					Math.min( h1.text( 'pW' + h2[ 0 ].value ).width(), w )
+				)[ 0 ]
 				.select();
 			$( document ).one(
 				'mousedown.jstree touchstart.jstree dnd_start.vakata',
@@ -5811,18 +6472,25 @@
 			}
 			if ( theme_url && $.inArray( theme_url, themes_loaded ) === -1 ) {
 				$( 'head' ).append(
-					'<' + 'link rel="stylesheet" href="' + theme_url + '" type="text/css" />'
+					'<' +
+						'link rel="stylesheet" href="' +
+						theme_url +
+						'" type="text/css" />'
 				);
 				themes_loaded.push( theme_url );
 			}
 			if ( this._data.core.themes.name ) {
-				this.element.removeClass( 'jstree-' + this._data.core.themes.name );
+				this.element.removeClass(
+					'jstree-' + this._data.core.themes.name
+				);
 			}
 			this._data.core.themes.name = theme_name;
 			this.element.addClass( 'jstree-' + theme_name );
-			this.element[ this.settings.core.themes.responsive ? 'addClass' : 'removeClass' ](
-				'jstree-' + theme_name + '-responsive'
-			);
+			this.element[
+				this.settings.core.themes.responsive
+					? 'addClass'
+					: 'removeClass'
+			]( 'jstree-' + theme_name + '-responsive' );
 			/**
 			 * triggered when a theme is set
 			 * @event
@@ -5847,13 +6515,19 @@
 		set_theme_variant: function ( variant_name ) {
 			if ( this._data.core.themes.variant ) {
 				this.element.removeClass(
-					'jstree-' + this._data.core.themes.name + '-' + this._data.core.themes.variant
+					'jstree-' +
+						this._data.core.themes.name +
+						'-' +
+						this._data.core.themes.variant
 				);
 			}
 			this._data.core.themes.variant = variant_name;
 			if ( variant_name ) {
 				this.element.addClass(
-					'jstree-' + this._data.core.themes.name + '-' + this._data.core.themes.variant
+					'jstree-' +
+						this._data.core.themes.name +
+						'-' +
+						this._data.core.themes.variant
 				);
 			}
 		},
@@ -6042,7 +6716,12 @@
 			}
 			old = obj.icon;
 			obj.icon =
-				icon === true || icon === null || icon === undefined || icon === '' ? true : icon;
+				icon === true ||
+				icon === null ||
+				icon === undefined ||
+				icon === ''
+					? true
+					: icon;
 			dom = this.get_node( obj, true )
 				.children( '.jstree-anchor' )
 				.children( '.jstree-themeicon' );
@@ -6051,23 +6730,37 @@
 					.css( 'background', '' )
 					.removeAttr( 'rel' );
 				this.hide_icon( obj );
-			} else if ( icon === true || icon === null || icon === undefined || icon === '' ) {
+			} else if (
+				icon === true ||
+				icon === null ||
+				icon === undefined ||
+				icon === ''
+			) {
 				dom.removeClass( 'jstree-themeicon-custom ' + old )
 					.css( 'background', '' )
 					.removeAttr( 'rel' );
 				if ( old === false ) {
 					this.show_icon( obj );
 				}
-			} else if ( icon.indexOf( '/' ) === -1 && icon.indexOf( '.' ) === -1 ) {
+			} else if (
+				icon.indexOf( '/' ) === -1 &&
+				icon.indexOf( '.' ) === -1
+			) {
 				dom.removeClass( old ).css( 'background', '' );
-				dom.addClass( icon + ' jstree-themeicon-custom' ).attr( 'rel', icon );
+				dom.addClass( icon + ' jstree-themeicon-custom' ).attr(
+					'rel',
+					icon
+				);
 				if ( old === false ) {
 					this.show_icon( obj );
 				}
 			} else {
 				dom.removeClass( old ).css( 'background', '' );
 				dom.addClass( 'jstree-themeicon-custom' )
-					.css( 'background', "url('" + icon + "') center center no-repeat" )
+					.css(
+						'background',
+						"url('" + icon + "') center center no-repeat"
+					)
 					.attr( 'rel', icon );
 				if ( old === false ) {
 					this.show_icon( obj );
@@ -6130,7 +6823,10 @@
 			}
 			dom = this.get_node( obj, true );
 			obj.icon = dom.length
-				? dom.children( '.jstree-anchor' ).children( '.jstree-themeicon' ).attr( 'rel' )
+				? dom
+						.children( '.jstree-anchor' )
+						.children( '.jstree-themeicon' )
+						.attr( 'rel' )
 				: true;
 			if ( ! obj.icon ) {
 				obj.icon = true;
@@ -6214,7 +6910,9 @@
 	$.vakata.trim = function ( text ) {
 		return String.prototype.trim
 			? String.prototype.trim.call( text.toString() )
-			: text.toString().replace( /^[\s\uFEFF\xA0]+|[\s\uFEFF\xA0]+$/g, '' );
+			: text
+					.toString()
+					.replace( /^[\s\uFEFF\xA0]+|[\s\uFEFF\xA0]+$/g, '' );
 	};
 	$.vakata.is_function = function ( obj ) {
 		return typeof obj === 'function' && typeof obj.nodeType !== 'number';
@@ -6239,7 +6937,9 @@
 				);
 			}
 			return function () {
-				var funcArgs = args.concat( Array.prototype.slice.call( arguments ) );
+				var funcArgs = args.concat(
+					Array.prototype.slice.call( arguments )
+				);
 				return thatFunc.apply( thatArg, funcArgs );
 			};
 		};
@@ -6378,12 +7078,17 @@
 				.on(
 					'init.jstree',
 					function () {
-						this._data.checkbox.visible = this.settings.checkbox.visible;
+						this._data.checkbox.visible =
+							this.settings.checkbox.visible;
 						if ( ! this.settings.checkbox.keep_selected_style ) {
-							this.element.addClass( 'jstree-checkbox-no-clicked' );
+							this.element.addClass(
+								'jstree-checkbox-no-clicked'
+							);
 						}
 						if ( this.settings.checkbox.tie_selection ) {
-							this.element.addClass( 'jstree-checkbox-selection' );
+							this.element.addClass(
+								'jstree-checkbox-selection'
+							);
 						}
 					}.bind( this )
 				)
@@ -6391,11 +7096,15 @@
 					'loading.jstree',
 					function () {
 						this[
-							this._data.checkbox.visible ? 'show_checkboxes' : 'hide_checkboxes'
+							this._data.checkbox.visible
+								? 'show_checkboxes'
+								: 'hide_checkboxes'
 						]();
 					}.bind( this )
 				);
-			if ( this.settings.checkbox.cascade.indexOf( 'undetermined' ) !== -1 ) {
+			if (
+				this.settings.checkbox.cascade.indexOf( 'undetermined' ) !== -1
+			) {
 				this.element.on(
 					'changed.jstree uncheck_node.jstree check_node.jstree uncheck_all.jstree check_all.jstree move_node.jstree copy_node.jstree redraw.jstree open_node.jstree',
 					function () {
@@ -6403,7 +7112,10 @@
 						if ( this._data.checkbox.uto ) {
 							clearTimeout( this._data.checkbox.uto );
 						}
-						this._data.checkbox.uto = setTimeout( this._undetermined.bind( this ), 50 );
+						this._data.checkbox.uto = setTimeout(
+							this._undetermined.bind( this ),
+							50
+						);
 					}.bind( this )
 				);
 			}
@@ -6454,29 +7166,47 @@
 								// apply down
 								if ( p.state[ t ? 'selected' : 'checked' ] ) {
 									for ( i = 0, j = dpc.length; i < j; i++ ) {
-										m[ dpc[ i ] ].state[ t ? 'selected' : 'checked' ] = true;
+										m[ dpc[ i ] ].state[
+											t ? 'selected' : 'checked'
+										] = true;
 									}
 
-									this._data[ t ? 'core' : 'checkbox' ].selected =
-										this._data[ t ? 'core' : 'checkbox' ].selected.concat(
-											dpc
-										);
+									this._data[
+										t ? 'core' : 'checkbox'
+									].selected =
+										this._data[
+											t ? 'core' : 'checkbox'
+										].selected.concat( dpc );
 								} else {
 									for ( i = 0, j = dpc.length; i < j; i++ ) {
-										if ( m[ dpc[ i ] ].state[ t ? 'selected' : 'checked' ] ) {
+										if (
+											m[ dpc[ i ] ].state[
+												t ? 'selected' : 'checked'
+											]
+										) {
 											for (
-												k = 0, l = m[ dpc[ i ] ].children_d.length;
+												k = 0,
+													l =
+														m[ dpc[ i ] ].children_d
+															.length;
 												k < l;
 												k++
 											) {
-												m[ m[ dpc[ i ] ].children_d[ k ] ].state[
+												m[
+													m[ dpc[ i ] ].children_d[
+														k
+													]
+												].state[
 													t ? 'selected' : 'checked'
 												] = true;
 											}
-											this._data[ t ? 'core' : 'checkbox' ].selected =
-												this._data[
-													t ? 'core' : 'checkbox'
-												].selected.concat( m[ dpc[ i ] ].children_d );
+											this._data[
+												t ? 'core' : 'checkbox'
+											].selected = this._data[
+												t ? 'core' : 'checkbox'
+											].selected.concat(
+												m[ dpc[ i ] ].children_d
+											);
 										}
 									}
 								}
@@ -6484,9 +7214,17 @@
 
 							if ( s.indexOf( 'up' ) !== -1 ) {
 								// apply up
-								for ( i = 0, j = p.children_d.length; i < j; i++ ) {
-									if ( ! m[ p.children_d[ i ] ].children.length ) {
-										chd.push( m[ p.children_d[ i ] ].parent );
+								for (
+									i = 0, j = p.children_d.length;
+									i < j;
+									i++
+								) {
+									if (
+										! m[ p.children_d[ i ] ].children.length
+									) {
+										chd.push(
+											m[ p.children_d[ i ] ].parent
+										);
 									}
 								}
 								chd = $.vakata.array_unique( chd );
@@ -6494,23 +7232,34 @@
 									p = m[ chd[ k ] ];
 									while ( p && p.id !== $.jstree.root ) {
 										c = 0;
-										for ( i = 0, j = p.children.length; i < j; i++ ) {
+										for (
+											i = 0, j = p.children.length;
+											i < j;
+											i++
+										) {
 											c +=
 												m[ p.children[ i ] ].state[
 													t ? 'selected' : 'checked'
 												];
 										}
 										if ( c === j ) {
-											p.state[ t ? 'selected' : 'checked' ] = true;
-											this._data[ t ? 'core' : 'checkbox' ].selected.push(
-												p.id
-											);
+											p.state[
+												t ? 'selected' : 'checked'
+											] = true;
+											this._data[
+												t ? 'core' : 'checkbox'
+											].selected.push( p.id );
 											tmp = this.get_node( p, true );
 											if ( tmp && tmp.length ) {
 												tmp.children( '.jstree-anchor' )
-													.attr( 'aria-selected', true )
+													.attr(
+														'aria-selected',
+														true
+													)
 													.addClass(
-														t ? 'jstree-clicked' : 'jstree-checked'
+														t
+															? 'jstree-clicked'
+															: 'jstree-checked'
 													);
 											}
 										} else {
@@ -6521,9 +7270,11 @@
 								}
 							}
 
-							this._data[ t ? 'core' : 'checkbox' ].selected = $.vakata.array_unique(
-								this._data[ t ? 'core' : 'checkbox' ].selected
-							);
+							this._data[ t ? 'core' : 'checkbox' ].selected =
+								$.vakata.array_unique(
+									this._data[ t ? 'core' : 'checkbox' ]
+										.selected
+								);
 						}.bind( this )
 					)
 					.on(
@@ -6542,7 +7293,9 @@
 								s = this.settings.checkbox.cascade,
 								t = this.settings.checkbox.tie_selection,
 								sel = {},
-								cur = this._data[ t ? 'core' : 'checkbox' ].selected;
+								cur =
+									this._data[ t ? 'core' : 'checkbox' ]
+										.selected;
 
 							for ( i = 0, j = cur.length; i < j; i++ ) {
 								sel[ cur[ i ] ] = true;
@@ -6551,10 +7304,16 @@
 							// apply down
 							if ( s.indexOf( 'down' ) !== -1 ) {
 								//this._data[ t ? 'core' : 'checkbox' ].selected = $.vakata.array_unique(this._data[ t ? 'core' : 'checkbox' ].selected.concat(obj.children_d));
-								var selectedIds = this._cascade_new_checked_state( obj.id, true );
+								var selectedIds =
+									this._cascade_new_checked_state(
+										obj.id,
+										true
+									);
 								var temp = obj.children_d.concat( obj.id );
 								for ( i = 0, j = temp.length; i < j; i++ ) {
-									if ( selectedIds.indexOf( temp[ i ] ) > -1 ) {
+									if (
+										selectedIds.indexOf( temp[ i ] ) > -1
+									) {
 										sel[ temp[ i ] ] = true;
 									} else {
 										delete sel[ temp[ i ] ];
@@ -6566,14 +7325,20 @@
 							if ( s.indexOf( 'up' ) !== -1 ) {
 								while ( par && par.id !== $.jstree.root ) {
 									c = 0;
-									for ( i = 0, j = par.children.length; i < j; i++ ) {
+									for (
+										i = 0, j = par.children.length;
+										i < j;
+										i++
+									) {
 										c +=
 											m[ par.children[ i ] ].state[
 												t ? 'selected' : 'checked'
 											];
 									}
 									if ( c === j ) {
-										par.state[ t ? 'selected' : 'checked' ] = true;
+										par.state[
+											t ? 'selected' : 'checked'
+										] = true;
 										sel[ par.id ] = true;
 										//this._data[ t ? 'core' : 'checkbox' ].selected.push(par.id);
 										tmp = this.get_node( par, true );
@@ -6581,7 +7346,9 @@
 											tmp.children( '.jstree-anchor' )
 												.attr( 'aria-selected', true )
 												.addClass(
-													t ? 'jstree-clicked' : 'jstree-checked'
+													t
+														? 'jstree-clicked'
+														: 'jstree-checked'
 												);
 										}
 									} else {
@@ -6597,7 +7364,8 @@
 									cur.push( i );
 								}
 							}
-							this._data[ t ? 'core' : 'checkbox' ].selected = cur;
+							this._data[ t ? 'core' : 'checkbox' ].selected =
+								cur;
 						}.bind( this )
 					)
 					.on(
@@ -6610,7 +7378,11 @@
 								i,
 								j,
 								tmp;
-							for ( i = 0, j = obj.children_d.length; i < j; i++ ) {
+							for (
+								i = 0, j = obj.children_d.length;
+								i < j;
+								i++
+							) {
 								tmp = m[ obj.children_d[ i ] ];
 								if (
 									tmp &&
@@ -6636,29 +7408,46 @@
 								tmp,
 								s = this.settings.checkbox.cascade,
 								t = this.settings.checkbox.tie_selection,
-								cur = this._data[ t ? 'core' : 'checkbox' ].selected,
+								cur =
+									this._data[ t ? 'core' : 'checkbox' ]
+										.selected,
 								sel = {},
 								stillSelectedIds = [],
 								allIds = obj.children_d.concat( obj.id );
 
 							// apply down
 							if ( s.indexOf( 'down' ) !== -1 ) {
-								var selectedIds = this._cascade_new_checked_state( obj.id, false );
-
-								cur = $.vakata.array_filter( cur, function ( id ) {
-									return (
-										allIds.indexOf( id ) === -1 ||
-										selectedIds.indexOf( id ) > -1
+								var selectedIds =
+									this._cascade_new_checked_state(
+										obj.id,
+										false
 									);
-								} );
+
+								cur = $.vakata.array_filter(
+									cur,
+									function ( id ) {
+										return (
+											allIds.indexOf( id ) === -1 ||
+											selectedIds.indexOf( id ) > -1
+										);
+									}
+								);
 							}
 
 							// only apply up if cascade up is enabled and if this node is not selected
 							// (if all child nodes are disabled and cascade_to_disabled === false then this node will till be selected).
-							if ( s.indexOf( 'up' ) !== -1 && cur.indexOf( obj.id ) === -1 ) {
-								for ( i = 0, j = obj.parents.length; i < j; i++ ) {
+							if (
+								s.indexOf( 'up' ) !== -1 &&
+								cur.indexOf( obj.id ) === -1
+							) {
+								for (
+									i = 0, j = obj.parents.length;
+									i < j;
+									i++
+								) {
 									tmp = this._model.data[ obj.parents[ i ] ];
-									tmp.state[ t ? 'selected' : 'checked' ] = false;
+									tmp.state[ t ? 'selected' : 'checked' ] =
+										false;
 									if (
 										tmp &&
 										tmp.original &&
@@ -6667,20 +7456,31 @@
 									) {
 										tmp.original.state.undetermined = false;
 									}
-									tmp = this.get_node( obj.parents[ i ], true );
+									tmp = this.get_node(
+										obj.parents[ i ],
+										true
+									);
 									if ( tmp && tmp.length ) {
 										tmp.children( '.jstree-anchor' )
 											.attr( 'aria-selected', false )
-											.removeClass( t ? 'jstree-clicked' : 'jstree-checked' );
+											.removeClass(
+												t
+													? 'jstree-clicked'
+													: 'jstree-checked'
+											);
 									}
 								}
 
-								cur = $.vakata.array_filter( cur, function ( id ) {
-									return obj.parents.indexOf( id ) === -1;
-								} );
+								cur = $.vakata.array_filter(
+									cur,
+									function ( id ) {
+										return obj.parents.indexOf( id ) === -1;
+									}
+								);
 							}
 
-							this._data[ t ? 'core' : 'checkbox' ].selected = cur;
+							this._data[ t ? 'core' : 'checkbox' ].selected =
+								cur;
 						}.bind( this )
 					);
 			}
@@ -6703,17 +7503,31 @@
 								! p.state[ t ? 'selected' : 'checked' ]
 							) {
 								c = 0;
-								for ( i = 0, j = p.children.length; i < j; i++ ) {
-									c += m[ p.children[ i ] ].state[ t ? 'selected' : 'checked' ];
+								for (
+									i = 0, j = p.children.length;
+									i < j;
+									i++
+								) {
+									c +=
+										m[ p.children[ i ] ].state[
+											t ? 'selected' : 'checked'
+										];
 								}
 								if ( j > 0 && c === j ) {
-									p.state[ t ? 'selected' : 'checked' ] = true;
-									this._data[ t ? 'core' : 'checkbox' ].selected.push( p.id );
+									p.state[ t ? 'selected' : 'checked' ] =
+										true;
+									this._data[
+										t ? 'core' : 'checkbox'
+									].selected.push( p.id );
 									tmp = this.get_node( p, true );
 									if ( tmp && tmp.length ) {
 										tmp.children( '.jstree-anchor' )
 											.attr( 'aria-selected', true )
-											.addClass( t ? 'jstree-clicked' : 'jstree-checked' );
+											.addClass(
+												t
+													? 'jstree-clicked'
+													: 'jstree-checked'
+											);
 									}
 								} else {
 									break;
@@ -6744,21 +7558,30 @@
 									! p.state[ t ? 'selected' : 'checked' ]
 								) {
 									c = 0;
-									for ( i = 0, j = p.children.length; i < j; i++ ) {
+									for (
+										i = 0, j = p.children.length;
+										i < j;
+										i++
+									) {
 										c +=
 											m[ p.children[ i ] ].state[
 												t ? 'selected' : 'checked'
 											];
 									}
 									if ( j > 0 && c === j ) {
-										p.state[ t ? 'selected' : 'checked' ] = true;
-										this._data[ t ? 'core' : 'checkbox' ].selected.push( p.id );
+										p.state[ t ? 'selected' : 'checked' ] =
+											true;
+										this._data[
+											t ? 'core' : 'checkbox'
+										].selected.push( p.id );
 										tmp = this.get_node( p, true );
 										if ( tmp && tmp.length ) {
 											tmp.children( '.jstree-anchor' )
 												.attr( 'aria-selected', true )
 												.addClass(
-													t ? 'jstree-clicked' : 'jstree-checked'
+													t
+														? 'jstree-clicked'
+														: 'jstree-checked'
 												);
 										}
 									} else {
@@ -6770,36 +7593,58 @@
 							p = new_par;
 							while ( p && p.id !== $.jstree.root ) {
 								c = 0;
-								for ( i = 0, j = p.children.length; i < j; i++ ) {
-									c += m[ p.children[ i ] ].state[ t ? 'selected' : 'checked' ];
+								for (
+									i = 0, j = p.children.length;
+									i < j;
+									i++
+								) {
+									c +=
+										m[ p.children[ i ] ].state[
+											t ? 'selected' : 'checked'
+										];
 								}
 								if ( c === j ) {
-									if ( ! p.state[ t ? 'selected' : 'checked' ] ) {
-										p.state[ t ? 'selected' : 'checked' ] = true;
-										this._data[ t ? 'core' : 'checkbox' ].selected.push( p.id );
+									if (
+										! p.state[ t ? 'selected' : 'checked' ]
+									) {
+										p.state[ t ? 'selected' : 'checked' ] =
+											true;
+										this._data[
+											t ? 'core' : 'checkbox'
+										].selected.push( p.id );
 										tmp = this.get_node( p, true );
 										if ( tmp && tmp.length ) {
 											tmp.children( '.jstree-anchor' )
 												.attr( 'aria-selected', true )
 												.addClass(
-													t ? 'jstree-clicked' : 'jstree-checked'
+													t
+														? 'jstree-clicked'
+														: 'jstree-checked'
 												);
 										}
 									}
 								} else {
-									if ( p.state[ t ? 'selected' : 'checked' ] ) {
-										p.state[ t ? 'selected' : 'checked' ] = false;
-										this._data[ t ? 'core' : 'checkbox' ].selected =
-											$.vakata.array_remove_item(
-												this._data[ t ? 'core' : 'checkbox' ].selected,
-												p.id
-											);
+									if (
+										p.state[ t ? 'selected' : 'checked' ]
+									) {
+										p.state[ t ? 'selected' : 'checked' ] =
+											false;
+										this._data[
+											t ? 'core' : 'checkbox'
+										].selected = $.vakata.array_remove_item(
+											this._data[
+												t ? 'core' : 'checkbox'
+											].selected,
+											p.id
+										);
 										tmp = this.get_node( p, true );
 										if ( tmp && tmp.length ) {
 											tmp.children( '.jstree-anchor' )
 												.attr( 'aria-selected', false )
 												.removeClass(
-													t ? 'jstree-clicked' : 'jstree-checked'
+													t
+														? 'jstree-clicked'
+														: 'jstree-checked'
 												);
 										}
 									} else {
@@ -6820,7 +7665,9 @@
 		 * @plugin checkbox
 		 */
 		this.get_undetermined = function ( full ) {
-			if ( this.settings.checkbox.cascade.indexOf( 'undetermined' ) === -1 ) {
+			if (
+				this.settings.checkbox.cascade.indexOf( 'undetermined' ) === -1
+			) {
 				return [];
 			}
 			var i,
@@ -6866,7 +7713,10 @@
 							tmp.original.state.undetermined &&
 							tmp.original.state.undetermined === true
 						) {
-							if ( o[ tmp.id ] === undefined && tmp.id !== $.jstree.root ) {
+							if (
+								o[ tmp.id ] === undefined &&
+								tmp.id !== $.jstree.root
+							) {
 								o[ tmp.id ] = true;
 								p.push( tmp.id );
 							}
@@ -6890,11 +7740,18 @@
 								tmp2.original.state.undetermined &&
 								tmp2.original.state.undetermined === true
 							) {
-								if ( o[ tmp2.id ] === undefined && tmp2.id !== $.jstree.root ) {
+								if (
+									o[ tmp2.id ] === undefined &&
+									tmp2.id !== $.jstree.root
+								) {
 									o[ tmp2.id ] = true;
 									p.push( tmp2.id );
 								}
-								for ( k = 0, l = tmp2.parents.length; k < l; k++ ) {
+								for (
+									k = 0, l = tmp2.parents.length;
+									k < l;
+									k++
+								) {
 									if (
 										o[ tmp2.parents[ k ] ] === undefined &&
 										tmp2.parents[ k ] !== $.jstree.root
@@ -6929,7 +7786,9 @@
 				j,
 				s;
 
-			this.element.find( '.jstree-undetermined' ).removeClass( 'jstree-undetermined' );
+			this.element
+				.find( '.jstree-undetermined' )
+				.removeClass( 'jstree-undetermined' );
 			for ( i = 0, j = p.length; i < j; i++ ) {
 				s = this.get_node( p[ i ], true );
 				if ( s && s.length ) {
@@ -6950,7 +7809,9 @@
 					if (
 						obj.childNodes[ i ] &&
 						obj.childNodes[ i ].className &&
-						obj.childNodes[ i ].className.indexOf( 'jstree-anchor' ) !== -1
+						obj.childNodes[ i ].className.indexOf(
+							'jstree-anchor'
+						) !== -1
 					) {
 						tmp = obj.childNodes[ i ];
 						break;
@@ -6977,7 +7838,10 @@
 				if ( this._data.checkbox.uto ) {
 					clearTimeout( this._data.checkbox.uto );
 				}
-				this._data.checkbox.uto = setTimeout( this._undetermined.bind( this ), 50 );
+				this._data.checkbox.uto = setTimeout(
+					this._undetermined.bind( this ),
+					50
+				);
 			}
 			return obj;
 		};
@@ -7033,7 +7897,10 @@
 			) {
 				return false;
 			}
-			if ( ! obj.state.loaded && obj.original.state.undetermined === true ) {
+			if (
+				! obj.state.loaded &&
+				obj.original.state.undetermined === true
+			) {
 				return true;
 			}
 			for ( i = 0, j = obj.children_d.length; i < j; i++ ) {
@@ -7130,7 +7997,8 @@
 			}
 			if (
 				this.settings.checkbox.tie_selection &&
-				( this.settings.checkbox.whole_node || $( e.target ).hasClass( 'jstree-checkbox' ) )
+				( this.settings.checkbox.whole_node ||
+					$( e.target ).hasClass( 'jstree-checkbox' ) )
 			) {
 				e.ctrlKey = true;
 			}
@@ -7152,7 +8020,10 @@
 			this.trigger( 'activate_node', { node: this.get_node( obj ) } );
 		};
 		this.delete_node = function ( obj ) {
-			if ( this.settings.checkbox.tie_selection || $.vakata.is_array( obj ) ) {
+			if (
+				this.settings.checkbox.tie_selection ||
+				$.vakata.is_array( obj )
+			) {
 				return parent.delete_node.call( this, obj );
 			}
 			var tmp,
@@ -7202,15 +8073,21 @@
 				selectedChildIds;
 
 			if (
-				( this.settings.checkbox.cascade_to_disabled || ! node.state.disabled ) &&
-				( this.settings.checkbox.cascade_to_hidden || ! node.state.hidden )
+				( this.settings.checkbox.cascade_to_disabled ||
+					! node.state.disabled ) &&
+				( this.settings.checkbox.cascade_to_hidden ||
+					! node.state.hidden )
 			) {
 				//First try and check/uncheck the children
 				if ( node.children ) {
 					for ( i = 0, j = node.children.length; i < j; i++ ) {
 						var childId = node.children[ i ];
-						selectedChildIds = self._cascade_new_checked_state( childId, checkedState );
-						selectedNodeIds = selectedNodeIds.concat( selectedChildIds );
+						selectedChildIds = self._cascade_new_checked_state(
+							childId,
+							checkedState
+						);
+						selectedNodeIds =
+							selectedNodeIds.concat( selectedChildIds );
 						if ( selectedChildIds.indexOf( childId ) > -1 ) {
 							selectedChildrenIds.push( childId );
 						}
@@ -7224,7 +8101,11 @@
 					selectedChildrenIds.length > 0 &&
 					selectedChildrenIds.length < node.children.length;
 
-				if ( node.original && node.original.state && node.original.state.undetermined ) {
+				if (
+					node.original &&
+					node.original.state &&
+					node.original.state.undetermined
+				) {
 					node.original.state.undetermined = undetermined;
 				}
 
@@ -7237,7 +8118,10 @@
 				}
 				//Otherwise, if the checkedState === true (i.e. the node is being checked now) and all of the node's children are checked (if it has any children),
 				//check the node and style it correctly.
-				else if ( checkedState && selectedChildrenIds.length === node.children.length ) {
+				else if (
+					checkedState &&
+					selectedChildrenIds.length === node.children.length
+				) {
 					node.state[ t ? 'selected' : 'checked' ] = checkedState;
 					selectedNodeIds.push( node.id );
 
@@ -7276,7 +8160,9 @@
 			var node = self._model.data[ id ];
 
 			return $.vakata.array_filter( node.children_d, function ( _id ) {
-				return self._model.data[ _id ].state[ t ? 'selected' : 'checked' ];
+				return self._model.data[ _id ].state[
+					t ? 'selected' : 'checked'
+				];
 			} );
 		};
 
@@ -7308,7 +8194,9 @@
 				obj.state.checked = true;
 				this._data.checkbox.selected.push( obj.id );
 				if ( dom && dom.length ) {
-					dom.children( '.jstree-anchor' ).addClass( 'jstree-checked' );
+					dom.children( '.jstree-anchor' ).addClass(
+						'jstree-checked'
+					);
 				}
 				/**
 				 * triggered when an node is checked (only if tie_selection in checkbox settings is false)
@@ -7357,7 +8245,9 @@
 					obj.id
 				);
 				if ( dom.length ) {
-					dom.children( '.jstree-anchor' ).removeClass( 'jstree-checked' );
+					dom.children( '.jstree-anchor' ).removeClass(
+						'jstree-checked'
+					);
 				}
 				/**
 				 * triggered when an node is unchecked (only if tie_selection in checkbox settings is false)
@@ -7389,10 +8279,13 @@
 			var tmp = this._data.checkbox.selected.concat( [] ),
 				i,
 				j;
-			this._data.checkbox.selected = this._model.data[ $.jstree.root ].children_d.concat();
+			this._data.checkbox.selected =
+				this._model.data[ $.jstree.root ].children_d.concat();
 			for ( i = 0, j = this._data.checkbox.selected.length; i < j; i++ ) {
 				if ( this._model.data[ this._data.checkbox.selected[ i ] ] ) {
-					this._model.data[ this._data.checkbox.selected[ i ] ].state.checked = true;
+					this._model.data[
+						this._data.checkbox.selected[ i ]
+					].state.checked = true;
 				}
 			}
 			this.redraw( true );
@@ -7403,7 +8296,9 @@
 			 * @param {Array} selected the current selection
 			 * @plugin checkbox
 			 */
-			this.trigger( 'check_all', { selected: this._data.checkbox.selected } );
+			this.trigger( 'check_all', {
+				selected: this._data.checkbox.selected,
+			} );
 		};
 		/**
 		 * uncheck all checked nodes (only if tie_selection in checkbox settings is false, otherwise deselect_all will be called internally)
@@ -7420,11 +8315,15 @@
 				j;
 			for ( i = 0, j = this._data.checkbox.selected.length; i < j; i++ ) {
 				if ( this._model.data[ this._data.checkbox.selected[ i ] ] ) {
-					this._model.data[ this._data.checkbox.selected[ i ] ].state.checked = false;
+					this._model.data[
+						this._data.checkbox.selected[ i ]
+					].state.checked = false;
 				}
 			}
 			this._data.checkbox.selected = [];
-			this.element.find( '.jstree-checked' ).removeClass( 'jstree-checked' );
+			this.element
+				.find( '.jstree-checked' )
+				.removeClass( 'jstree-checked' );
 			/**
 			 * triggered when all nodes are unchecked (only if tie_selection in checkbox settings is false)
 			 * @event
@@ -7433,7 +8332,10 @@
 			 * @param {Array} selected the current selection
 			 * @plugin checkbox
 			 */
-			this.trigger( 'uncheck_all', { selected: this._data.checkbox.selected, node: tmp } );
+			this.trigger( 'uncheck_all', {
+				selected: this._data.checkbox.selected,
+				node: tmp,
+			} );
 		};
 		/**
 		 * checks if a node is checked (if tie_selection is on in the settings this function will return the same as is_selected)
@@ -7545,16 +8447,23 @@
 		};
 		this.load_node = function ( obj, callback ) {
 			var k, l, i, j, c, tmp;
-			if ( ! $.vakata.is_array( obj ) && ! this.settings.checkbox.tie_selection ) {
+			if (
+				! $.vakata.is_array( obj ) &&
+				! this.settings.checkbox.tie_selection
+			) {
 				tmp = this.get_node( obj );
 				if ( tmp && tmp.state.loaded ) {
 					for ( k = 0, l = tmp.children_d.length; k < l; k++ ) {
-						if ( this._model.data[ tmp.children_d[ k ] ].state.checked ) {
+						if (
+							this._model.data[ tmp.children_d[ k ] ].state
+								.checked
+						) {
 							c = true;
-							this._data.checkbox.selected = $.vakata.array_remove_item(
-								this._data.checkbox.selected,
-								tmp.children_d[ k ]
-							);
+							this._data.checkbox.selected =
+								$.vakata.array_remove_item(
+									this._data.checkbox.selected,
+									tmp.children_d[ k ]
+								);
 						}
 					}
 				}
@@ -7613,7 +8522,13 @@
 	$.jstree.plugins.conditionalselect = function ( options, parent ) {
 		// own function
 		this.activate_node = function ( obj, e ) {
-			if ( this.settings.conditionalselect.call( this, this.get_node( obj ), e ) ) {
+			if (
+				this.settings.conditionalselect.call(
+					this,
+					this.get_node( obj ),
+					e
+				)
+			) {
 				return parent.activate_node.call( this, obj, e );
 			}
 		};
@@ -7673,15 +8588,20 @@
 					action: function ( data ) {
 						var inst = $.jstree.reference( data.reference ),
 							obj = inst.get_node( data.reference );
-						inst.create_node( obj, {}, 'last', function ( new_node ) {
-							try {
-								inst.edit( new_node );
-							} catch ( ex ) {
-								setTimeout( function () {
+						inst.create_node(
+							obj,
+							{},
+							'last',
+							function ( new_node ) {
+								try {
 									inst.edit( new_node );
-								}, 0 );
+								} catch ( ex ) {
+									setTimeout( function () {
+										inst.edit( new_node );
+									}, 0 );
+								}
 							}
-						} );
+						);
 					},
 				},
 				rename: {
@@ -7756,7 +8676,9 @@
 							separator_before: false,
 							icon: false,
 							_disabled: function ( data ) {
-								return ! $.jstree.reference( data.reference ).can_paste();
+								return ! $.jstree
+									.reference( data.reference )
+									.can_paste();
 							},
 							separator_after: false,
 							label: 'Paste',
@@ -7784,7 +8706,9 @@
 				.on(
 					'init.jstree loading.jstree ready.jstree',
 					function () {
-						this.get_container_ul().addClass( 'jstree-contextmenu' );
+						this.get_container_ul().addClass(
+							'jstree-contextmenu'
+						);
 					}.bind( this )
 				)
 				.on(
@@ -7803,7 +8727,12 @@
 							clearTimeout( cto );
 						}
 						if ( ! this.is_loading( e.currentTarget ) ) {
-							this.show_contextmenu( e.currentTarget, e.pageX, e.pageY, e );
+							this.show_contextmenu(
+								e.currentTarget,
+								e.pageX,
+								e.pageY,
+								e
+							);
 						}
 					}.bind( this )
 				)
@@ -7841,8 +8770,12 @@
 						e.originalEvent &&
 						e.originalEvent.changedTouches &&
 						e.originalEvent.changedTouches[ 0 ] &&
-						( Math.abs( ex - e.originalEvent.changedTouches[ 0 ].clientX ) > 10 ||
-							Math.abs( ey - e.originalEvent.changedTouches[ 0 ].clientY ) > 10 )
+						( Math.abs(
+							ex - e.originalEvent.changedTouches[ 0 ].clientX
+						) > 10 ||
+							Math.abs(
+								ey - e.originalEvent.changedTouches[ 0 ].clientY
+							) > 10 )
 					) {
 						clearTimeout( cto );
 						$.vakata.context.hide();
@@ -7916,7 +8849,10 @@
 				x = o.left;
 				y = o.top + this._data.core.li_height;
 			}
-			if ( this.settings.contextmenu.select_node && ! this.is_selected( obj ) ) {
+			if (
+				this.settings.contextmenu.select_node &&
+				! this.is_selected( obj )
+			) {
 				this.activate_node( obj, e );
 			}
 
@@ -7951,7 +8887,10 @@
 			$( document ).one(
 				'context_show.vakata.jstree',
 				function ( e, data ) {
-					var cls = 'jstree-contextmenu jstree-' + this.get_theme() + '-contextmenu';
+					var cls =
+						'jstree-contextmenu jstree-' +
+						this.get_theme() +
+						'-contextmenu';
 					$( data.element ).addClass( cls );
 					a.addClass( 'jstree-context' );
 				}.bind( this )
@@ -7990,14 +8929,17 @@
 				icons: true,
 			},
 			_trigger: function ( event_name ) {
-				$( document ).triggerHandler( 'context_' + event_name + '.vakata', {
-					reference: vakata_context.reference,
-					element: vakata_context.element,
-					position: {
-						x: vakata_context.position_x,
-						y: vakata_context.position_y,
-					},
-				} );
+				$( document ).triggerHandler(
+					'context_' + event_name + '.vakata',
+					{
+						reference: vakata_context.reference,
+						element: vakata_context.element,
+						position: {
+							x: vakata_context.position_x,
+							y: vakata_context.position_y,
+						},
+					}
+				);
 			},
 			_execute: function ( i ) {
 				i = vakata_context.items[ i ];
@@ -8068,7 +9010,9 @@
 							? ' vakata-contextmenu-disabled '
 							: '' ) +
 						"' " +
-						( val.shortcut ? " data-shortcut='" + val.shortcut + "' " : '' ) +
+						( val.shortcut
+							? " data-shortcut='" + val.shortcut + "' "
+							: '' ) +
 						'>';
 					str +=
 						'<' +
@@ -8136,7 +9080,10 @@
 						sep = true;
 					}
 				} );
-				str = str.replace( /<li class\='vakata-context-separator'\><\/li\>$/, '' );
+				str = str.replace(
+					/<li class\='vakata-context-separator'\><\/li\>$/,
+					''
+				);
 				if ( is_callback ) {
 					str += '</ul>';
 				}
@@ -8170,9 +9117,11 @@
 					dh = $( window ).height() + $( window ).scrollTop();
 				// може да се спести е една проверка - дали няма някой от класовете вече нагоре
 				if ( right_to_left ) {
-					o[ x - ( w + 10 + o.outerWidth() ) < 0 ? 'addClass' : 'removeClass' ](
-						'vakata-context-left'
-					);
+					o[
+						x - ( w + 10 + o.outerWidth() ) < 0
+							? 'addClass'
+							: 'removeClass'
+					]( 'vakata-context-left' );
 				} else {
 					o[ x + w > dw && xl > dw - x ? 'addClass' : 'removeClass' ](
 						'vakata-context-right'
@@ -8219,7 +9168,8 @@
 					case ! position && !! reference:
 						vakata_context.reference = reference;
 						o = reference.offset();
-						vakata_context.position_x = o.left + reference.outerHeight();
+						vakata_context.position_x =
+							o.left + reference.outerHeight();
 						vakata_context.position_y = o.top;
 						break;
 					case !! position && ! reference:
@@ -8227,7 +9177,11 @@
 						vakata_context.position_y = position.y;
 						break;
 				}
-				if ( !! reference && ! data && $( reference ).data( 'vakata_contextmenu' ) ) {
+				if (
+					!! reference &&
+					! data &&
+					$( reference ).data( 'vakata_contextmenu' )
+				) {
 					data = $( reference ).data( 'vakata_contextmenu' );
 				}
 				if ( $.vakata.context._parse( data ) ) {
@@ -8346,7 +9300,9 @@
 						.removeClass( 'vakata-context-hover' );
 				} )
 				.on( 'mouseleave', function ( e ) {
-					$( this ).find( '.vakata-context-hover' ).removeClass( 'vakata-context-hover' );
+					$( this )
+						.find( '.vakata-context-hover' )
+						.removeClass( 'vakata-context-hover' );
 					if ( $.vakata.context.settings.hide_onmouseleave ) {
 						to = setTimeout(
 							( function ( t ) {
@@ -8367,7 +9323,8 @@
 							.trigger( 'blur' )
 							.parent()
 							.hasClass( 'vakata-context-disabled' ) &&
-						$.vakata.context._execute( $( this ).attr( 'rel' ) ) !== false
+						$.vakata.context._execute( $( this ).attr( 'rel' ) ) !==
+							false
 					) {
 						$.vakata.context.hide();
 					}
@@ -8408,14 +9365,18 @@
 									.last()
 									.children( '.vakata-context-hover' )
 									.removeClass( 'vakata-context-hover' )
-									.prevAll( 'li:not(.vakata-context-separator)' )
+									.prevAll(
+										'li:not(.vakata-context-separator)'
+									)
 									.first();
 								if ( ! o.length ) {
 									o = vakata_context.element
 										.find( 'ul:visible' )
 										.addBack()
 										.last()
-										.children( 'li:not(.vakata-context-separator)' )
+										.children(
+											'li:not(.vakata-context-separator)'
+										)
 										.last();
 								}
 								o.addClass( 'vakata-context-hover' )
@@ -8432,7 +9393,9 @@
 									.last()
 									.children( 'ul' )
 									.show()
-									.children( 'li:not(.vakata-context-separator)' )
+									.children(
+										'li:not(.vakata-context-separator)'
+									)
 									.removeClass( 'vakata-context-hover' )
 									.first()
 									.addClass( 'vakata-context-hover' )
@@ -8450,14 +9413,18 @@
 									.last()
 									.children( '.vakata-context-hover' )
 									.removeClass( 'vakata-context-hover' )
-									.nextAll( 'li:not(.vakata-context-separator)' )
+									.nextAll(
+										'li:not(.vakata-context-separator)'
+									)
 									.first();
 								if ( ! o.length ) {
 									o = vakata_context.element
 										.find( 'ul:visible' )
 										.addBack()
 										.last()
-										.children( 'li:not(.vakata-context-separator)' )
+										.children(
+											'li:not(.vakata-context-separator)'
+										)
 										.first();
 								}
 								o.addClass( 'vakata-context-hover' )
@@ -8605,7 +9572,8 @@
 		this.init = function ( el, options ) {
 			parent.init.call( this, el, options );
 			this.settings.dnd.use_html5 =
-				this.settings.dnd.use_html5 && 'draggable' in document.createElement( 'span' );
+				this.settings.dnd.use_html5 &&
+				'draggable' in document.createElement( 'span' );
 		};
 		this.bind = function () {
 			parent.bind.call( this );
@@ -8614,11 +9582,14 @@
 				this.settings.dnd.use_html5
 					? 'dragstart.jstree'
 					: 'mousedown.jstree touchstart.jstree',
-				this.settings.dnd.large_drag_target ? '.jstree-node' : '.jstree-anchor',
+				this.settings.dnd.large_drag_target
+					? '.jstree-node'
+					: '.jstree-anchor',
 				function ( e ) {
 					if (
 						this.settings.dnd.large_drag_target &&
-						$( e.target ).closest( '.jstree-node' )[ 0 ] !== e.currentTarget
+						$( e.target ).closest( '.jstree-node' )[ 0 ] !==
+							e.currentTarget
 					) {
 						return true;
 					}
@@ -8635,7 +9606,8 @@
 					}
 					var obj = this.get_node( e.target ),
 						mlt =
-							this.is_selected( obj ) && this.settings.dnd.drag_selection
+							this.is_selected( obj ) &&
+							this.settings.dnd.drag_selection
 								? this.get_top_selected().length
 								: 1,
 						txt =
@@ -8649,12 +9621,18 @@
 						obj &&
 						( obj.id || obj.id === 0 ) &&
 						obj.id !== $.jstree.root &&
-						( e.which === 1 || e.type === 'touchstart' || e.type === 'dragstart' ) &&
+						( e.which === 1 ||
+							e.type === 'touchstart' ||
+							e.type === 'dragstart' ) &&
 						( this.settings.dnd.is_draggable === true ||
-							( $.vakata.is_function( this.settings.dnd.is_draggable ) &&
+							( $.vakata.is_function(
+								this.settings.dnd.is_draggable
+							) &&
 								this.settings.dnd.is_draggable.call(
 									this,
-									mlt > 1 ? this.get_top_selected( true ) : [ obj ],
+									mlt > 1
+										? this.get_top_selected( true )
+										: [ obj ],
 									e
 								) ) )
 					) {
@@ -8662,7 +9640,8 @@
 							jstree: true,
 							origin: this,
 							obj: this.get_node( obj, true ),
-							nodes: mlt > 1 ? this.get_top_selected() : [ obj.id ],
+							nodes:
+								mlt > 1 ? this.get_top_selected() : [ obj.id ],
 						};
 						elm = e.currentTarget;
 						if ( this.settings.dnd.use_html5 ) {
@@ -8737,7 +9716,9 @@
 						if (
 							obj.childNodes[ i ] &&
 							obj.childNodes[ i ].className &&
-							obj.childNodes[ i ].className.indexOf( 'jstree-anchor' ) !== -1
+							obj.childNodes[ i ].className.indexOf(
+								'jstree-anchor'
+							) !== -1
 						) {
 							tmp = obj.childNodes[ i ];
 							break;
@@ -8763,12 +9744,20 @@
 		$( document )
 			.on( 'dragover.vakata.jstree', function ( e ) {
 				if ( elm ) {
-					$.vakata.dnd._trigger( 'move', e, { helper: $(), element: elm, data: drg } );
+					$.vakata.dnd._trigger( 'move', e, {
+						helper: $(),
+						element: elm,
+						data: drg,
+					} );
 				}
 			} )
 			.on( 'drop.vakata.jstree', function ( e ) {
 				if ( elm ) {
-					$.vakata.dnd._trigger( 'stop', e, { helper: $(), element: elm, data: drg } );
+					$.vakata.dnd._trigger( 'stop', e, {
+						helper: $(),
+						element: elm,
+						data: drg,
+					} );
 					elm = null;
 					drg = null;
 				}
@@ -8784,7 +9773,11 @@
 			.on( 'dnd_move.vakata.jstree', function ( e, data ) {
 				var isDifferentNode = data.event.target !== lastev.target;
 				if ( opento ) {
-					if ( ! data.event || data.event.type !== 'dragover' || isDifferentNode ) {
+					if (
+						! data.event ||
+						data.event.type !== 'dragover' ||
+						isDifferentNode
+					) {
 						clearTimeout( opento );
 					}
 				}
@@ -8793,7 +9786,10 @@
 				}
 
 				// if we are hovering the marker image do nothing (can happen on "inside" drags)
-				if ( data.event.target.id && data.event.target.id === 'jstree-marker' ) {
+				if (
+					data.event.target.id &&
+					data.event.target.id === 'jstree-marker'
+				) {
 					return;
 				}
 				lastev = data.event;
@@ -8826,13 +9822,16 @@
 						'class',
 						'jstree-' +
 							ins.get_theme() +
-							( ins.settings.core.themes.responsive ? ' jstree-dnd-responsive' : '' )
+							( ins.settings.core.themes.responsive
+								? ' jstree-dnd-responsive'
+								: '' )
 					);
 					is_copy =
 						data.data.origin &&
 						( data.data.origin.settings.dnd.always_copy ||
 							( data.data.origin.settings.dnd.copy &&
-								( data.event.metaKey || data.event.ctrlKey ) ) );
+								( data.event.metaKey ||
+									data.event.ctrlKey ) ) );
 					data.helper
 						.children()
 						.attr(
@@ -8856,23 +9855,33 @@
 					//console.log(data.event);
 					if (
 						( data.event.target === ins.element[ 0 ] ||
-							data.event.target === ins.get_container_ul()[ 0 ] ) &&
+							data.event.target ===
+								ins.get_container_ul()[ 0 ] ) &&
 						( ins.get_container_ul().children().length === 0 ||
 							ins.settings.dnd.blank_space_drop )
 					) {
 						ok = true;
-						for ( t1 = 0, t2 = data.data.nodes.length; t1 < t2; t1++ ) {
+						for (
+							t1 = 0, t2 = data.data.nodes.length;
+							t1 < t2;
+							t1++
+						) {
 							ok =
 								ok &&
 								ins.check(
 									data.data.origin &&
-										( data.data.origin.settings.dnd.always_copy ||
-											( data.data.origin.settings.dnd.copy &&
-												( data.event.metaKey || data.event.ctrlKey ) ) )
+										( data.data.origin.settings.dnd
+											.always_copy ||
+											( data.data.origin.settings.dnd
+												.copy &&
+												( data.event.metaKey ||
+													data.event.ctrlKey ) ) )
 										? 'copy_node'
 										: 'move_node',
 									data.data.origin && data.data.origin !== ins
-										? data.data.origin.get_node( data.data.nodes[ t1 ] )
+										? data.data.origin.get_node(
+												data.data.nodes[ t1 ]
+											)
 										: data.data.nodes[ t1 ],
 									$.jstree.root,
 									'last',
@@ -8881,7 +9890,9 @@
 										ref: ins.get_node( $.jstree.root ),
 										pos: 'i',
 										origin: data.data.origin,
-										is_multi: data.data.origin && data.data.origin !== ins,
+										is_multi:
+											data.data.origin &&
+											data.data.origin !== ins,
 										is_foreign: ! data.data.origin,
 									}
 								);
@@ -8890,7 +9901,11 @@
 							}
 						}
 						if ( ok ) {
-							lastmv = { ins: ins, par: $.jstree.root, pos: 'last' };
+							lastmv = {
+								ins: ins,
+								par: $.jstree.root,
+								pos: 'last',
+							};
 							marker.hide();
 							data.helper
 								.find( '.jstree-icon' )
@@ -8901,9 +9916,8 @@
 								data.event.originalEvent &&
 								data.event.originalEvent.dataTransfer
 							) {
-								data.event.originalEvent.dataTransfer.dropEffect = is_copy
-									? 'copy'
-									: 'move';
+								data.event.originalEvent.dataTransfer.dropEffect =
+									is_copy ? 'copy' : 'move';
 							}
 							return;
 						}
@@ -8913,25 +9927,35 @@
 							? $( data.event.target )
 									.closest( '.jstree-node' )
 									.children( '.jstree-anchor' )
-							: $( data.event.target ).closest( '.jstree-anchor' );
+							: $( data.event.target ).closest(
+									'.jstree-anchor'
+								);
 
 						if (
 							ref &&
 							ref.length &&
-							ref.parent().is( '.jstree-closed, .jstree-open, .jstree-leaf' )
+							ref
+								.parent()
+								.is(
+									'.jstree-closed, .jstree-open, .jstree-leaf'
+								)
 						) {
 							off = ref.offset();
 							rel =
 								( data.event.pageY !== undefined
 									? data.event.pageY
-									: data.event.originalEvent.pageY ) - off.top;
+									: data.event.originalEvent.pageY ) -
+								off.top;
 							h = ref.outerHeight();
 							if ( rel < h / 3 ) {
 								o = [ 'b', 'i', 'a' ];
 							} else if ( rel > h - h / 3 ) {
 								o = [ 'a', 'i', 'b' ];
 							} else {
-								o = rel > h / 2 ? [ 'i', 'a', 'b' ] : [ 'i', 'b', 'a' ];
+								o =
+									rel > h / 2
+										? [ 'i', 'a', 'b' ]
+										: [ 'i', 'b', 'a' ];
 							}
 							$.each( o, function ( j, v ) {
 								switch ( v ) {
@@ -8953,7 +9977,10 @@
 												? 0
 												: ip === 'last'
 													? tm.children.length
-													: Math.min( ip, tm.children.length );
+													: Math.min(
+															ip,
+															tm.children.length
+														);
 										c = 'jstree-inside';
 										break;
 									case 'a':
@@ -8965,12 +9992,19 @@
 										break;
 								}
 								ok = true;
-								for ( t1 = 0, t2 = data.data.nodes.length; t1 < t2; t1++ ) {
+								for (
+									t1 = 0, t2 = data.data.nodes.length;
+									t1 < t2;
+									t1++
+								) {
 									op =
 										data.data.origin &&
-										( data.data.origin.settings.dnd.always_copy ||
-											( data.data.origin.settings.dnd.copy &&
-												( data.event.metaKey || data.event.ctrlKey ) ) )
+										( data.data.origin.settings.dnd
+											.always_copy ||
+											( data.data.origin.settings.dnd
+												.copy &&
+												( data.event.metaKey ||
+													data.event.ctrlKey ) ) )
 											? 'copy_node'
 											: 'move_node';
 									ps = i;
@@ -8979,11 +10013,18 @@
 										v === 'a' &&
 										data.data.origin &&
 										data.data.origin === ins &&
-										p === ins.get_parent( data.data.nodes[ t1 ] )
+										p ===
+											ins.get_parent(
+												data.data.nodes[ t1 ]
+											)
 									) {
 										pr = ins.get_node( p );
 										if (
-											ps > $.inArray( data.data.nodes[ t1 ], pr.children )
+											ps >
+											$.inArray(
+												data.data.nodes[ t1 ],
+												pr.children
+											)
 										) {
 											ps -= 1;
 										}
@@ -8993,25 +10034,34 @@
 										( ( ins &&
 											ins.settings &&
 											ins.settings.dnd &&
-											ins.settings.dnd.check_while_dragging === false ) ||
+											ins.settings.dnd
+												.check_while_dragging ===
+												false ) ||
 											ins.check(
 												op,
-												data.data.origin && data.data.origin !== ins
+												data.data.origin &&
+													data.data.origin !== ins
 													? data.data.origin.get_node(
-															data.data.nodes[ t1 ]
+															data.data.nodes[
+																t1
+															]
 														)
 													: data.data.nodes[ t1 ],
 												p,
 												ps,
 												{
 													dnd: true,
-													ref: ins.get_node( ref.parent() ),
+													ref: ins.get_node(
+														ref.parent()
+													),
 													pos: v,
 													origin: data.data.origin,
 													is_multi:
 														data.data.origin &&
-														data.data.origin !== ins,
-													is_foreign: ! data.data.origin,
+														data.data.origin !==
+															ins,
+													is_foreign:
+														! data.data.origin,
 												}
 											) );
 									if ( ! ok ) {
@@ -9046,7 +10096,9 @@
 								}
 								if ( ok ) {
 									pn = ins.get_node( p, true );
-									if ( ! pn.hasClass( '.jstree-dnd-parent' ) ) {
+									if (
+										! pn.hasClass( '.jstree-dnd-parent' )
+									) {
 										$( '.jstree-dnd-parent' ).removeClass(
 											'jstree-dnd-parent'
 										);
@@ -9063,9 +10115,16 @@
 												? 'last'
 												: i,
 									};
-									marker.css( { left: l + 'px', top: t + 'px' } ).show();
 									marker
-										.removeClass( 'jstree-above jstree-inside jstree-below' )
+										.css( {
+											left: l + 'px',
+											top: t + 'px',
+										} )
+										.show();
+									marker
+										.removeClass(
+											'jstree-above jstree-inside jstree-below'
+										)
 										.addClass( c );
 									data.helper
 										.find( '.jstree-icon' )
@@ -9076,9 +10135,8 @@
 										data.event.originalEvent &&
 										data.event.originalEvent.dataTransfer
 									) {
-										data.event.originalEvent.dataTransfer.dropEffect = is_copy
-											? 'copy'
-											: 'move';
+										data.event.originalEvent.dataTransfer.dropEffect =
+											is_copy ? 'copy' : 'move';
 									}
 									laster = {};
 									o = true;
@@ -9097,7 +10155,10 @@
 					.find( '.jstree-icon' )
 					.removeClass( 'jstree-ok' )
 					.addClass( 'jstree-er' );
-				if ( data.event.originalEvent && data.event.originalEvent.dataTransfer ) {
+				if (
+					data.event.originalEvent &&
+					data.event.originalEvent.dataTransfer
+				) {
 					//data.event.originalEvent.dataTransfer.dropEffect = 'none';
 				}
 				marker.hide();
@@ -9140,10 +10201,23 @@
 								( data.event.metaKey || data.event.ctrlKey ) ) )
 							? 'copy_node'
 							: 'move_node'
-					]( nodes, lastmv.par, lastmv.pos, false, false, false, data.data.origin );
+					](
+						nodes,
+						lastmv.par,
+						lastmv.pos,
+						false,
+						false,
+						false,
+						data.data.origin
+					);
 				} else {
 					i = $( data.event.target ).closest( '.jstree' );
-					if ( i.length && laster && laster.error && laster.error === 'check' ) {
+					if (
+						i.length &&
+						laster &&
+						laster.error &&
+						laster.error === 'check'
+					) {
 						i = i.jstree( true );
 						if ( i ) {
 							i.settings.core.error.call( this, laster );
@@ -9196,7 +10270,10 @@
 				return $.vakata.html.div.text( str ).html();
 			},
 			strip: function ( str ) {
-				return $.vakata.html.div.empty().append( $.parseHTML( str ) ).text();
+				return $.vakata.html.div
+					.empty()
+					.append( $.parseHTML( str ) )
+					.text();
 			},
 		};
 		// private variable
@@ -9230,7 +10307,10 @@
 					data = $.vakata.dnd._get();
 				}
 				data.event = e;
-				$( document ).triggerHandler( 'dnd_' + event_name + '.vakata', data );
+				$( document ).triggerHandler(
+					'dnd_' + event_name + '.vakata',
+					data
+				);
 			},
 			_get: function () {
 				return {
@@ -9274,7 +10354,10 @@
 				);
 			},
 			_scroll: function ( init_only ) {
-				if ( ! vakata_dnd.scroll_e || ( ! vakata_dnd.scroll_l && ! vakata_dnd.scroll_t ) ) {
+				if (
+					! vakata_dnd.scroll_e ||
+					( ! vakata_dnd.scroll_l && ! vakata_dnd.scroll_t )
+				) {
 					if ( vakata_dnd.scroll_i ) {
 						clearInterval( vakata_dnd.scroll_i );
 						vakata_dnd.scroll_i = false;
@@ -9282,7 +10365,10 @@
 					return false;
 				}
 				if ( ! vakata_dnd.scroll_i ) {
-					vakata_dnd.scroll_i = setInterval( $.vakata.dnd._scroll, 100 );
+					vakata_dnd.scroll_i = setInterval(
+						$.vakata.dnd._scroll,
+						100
+					);
 					return false;
 				}
 				if ( init_only === true ) {
@@ -9324,8 +10410,10 @@
 					e.pageX = e.originalEvent.changedTouches[ 0 ].pageX;
 					e.pageY = e.originalEvent.changedTouches[ 0 ].pageY;
 					e.target = document.elementFromPoint(
-						e.originalEvent.changedTouches[ 0 ].pageX - window.pageXOffset,
-						e.originalEvent.changedTouches[ 0 ].pageY - window.pageYOffset
+						e.originalEvent.changedTouches[ 0 ].pageX -
+							window.pageXOffset,
+						e.originalEvent.changedTouches[ 0 ].pageY -
+							window.pageYOffset
 					);
 				}
 				if ( vakata_dnd.is_drag ) {
@@ -9350,15 +10438,17 @@
 				vakata_dnd.target = e.target;
 				vakata_dnd.is_touch = e.type === 'touchstart';
 				if ( html !== false ) {
-					vakata_dnd.helper = $( "<div id='vakata-dnd'></div>" ).html( html ).css( {
-						display: 'block',
-						margin: '0',
-						padding: '0',
-						position: 'absolute',
-						top: '-2000px',
-						lineHeight: '16px',
-						zIndex: '10000',
-					} );
+					vakata_dnd.helper = $( "<div id='vakata-dnd'></div>" )
+						.html( html )
+						.css( {
+							display: 'block',
+							margin: '0',
+							padding: '0',
+							position: 'absolute',
+							top: '-2000px',
+							lineHeight: '16px',
+							zIndex: '10000',
+						} );
 				}
 				$( document ).on(
 					'mousemove.vakata.jstree touchmove.vakata.jstree',
@@ -9380,8 +10470,10 @@
 					e.pageX = e.originalEvent.changedTouches[ 0 ].pageX;
 					e.pageY = e.originalEvent.changedTouches[ 0 ].pageY;
 					e.target = document.elementFromPoint(
-						e.originalEvent.changedTouches[ 0 ].pageX - window.pageXOffset,
-						e.originalEvent.changedTouches[ 0 ].pageY - window.pageYOffset
+						e.originalEvent.changedTouches[ 0 ].pageX -
+							window.pageXOffset,
+						e.originalEvent.changedTouches[ 0 ].pageY -
+							window.pageYOffset
 					);
 				}
 				if ( ! vakata_dnd.is_down ) {
@@ -9400,7 +10492,8 @@
 					) {
 						if ( vakata_dnd.helper ) {
 							vakata_dnd.helper.appendTo( document.body );
-							vakata_dnd.helper_w = vakata_dnd.helper.outerWidth();
+							vakata_dnd.helper_w =
+								vakata_dnd.helper.outerWidth();
 						}
 						vakata_dnd.is_drag = true;
 						$( vakata_dnd.target ).one( 'click.vakata', false );
@@ -9434,11 +10527,19 @@
 				vakata_dnd.scroll_t = 0;
 				vakata_dnd.scroll_l = 0;
 				vakata_dnd.scroll_e = false;
-				$( $( e.target ).parentsUntil( 'body' ).addBack().get().reverse() )
+				$(
+					$( e.target )
+						.parentsUntil( 'body' )
+						.addBack()
+						.get()
+						.reverse()
+				)
 					.filter( function () {
 						return (
 							this.ownerDocument &&
-							/^auto|scroll$/.test( $( this ).css( 'overflow' ) ) &&
+							/^auto|scroll$/.test(
+								$( this ).css( 'overflow' )
+							) &&
 							( this.scrollHeight > this.offsetHeight ||
 								this.scrollWidth > this.offsetWidth )
 						);
@@ -9453,7 +10554,10 @@
 							) {
 								vakata_dnd.scroll_t = 1;
 							}
-							if ( e.pageY - o.top < $.vakata.dnd.settings.scroll_proximity ) {
+							if (
+								e.pageY - o.top <
+								$.vakata.dnd.settings.scroll_proximity
+							) {
 								vakata_dnd.scroll_t = -1;
 							}
 						}
@@ -9464,7 +10568,10 @@
 							) {
 								vakata_dnd.scroll_l = 1;
 							}
-							if ( e.pageX - o.left < $.vakata.dnd.settings.scroll_proximity ) {
+							if (
+								e.pageX - o.left <
+								$.vakata.dnd.settings.scroll_proximity
+							) {
 								vakata_dnd.scroll_l = -1;
 							}
 						}
@@ -9483,21 +10590,29 @@
 					ww = w.width();
 					dt = d.scrollTop();
 					dl = d.scrollLeft();
-					if ( dh > wh && e.pageY - dt < $.vakata.dnd.settings.scroll_proximity ) {
+					if (
+						dh > wh &&
+						e.pageY - dt < $.vakata.dnd.settings.scroll_proximity
+					) {
 						vakata_dnd.scroll_t = -1;
 					}
 					if (
 						dh > wh &&
-						wh - ( e.pageY - dt ) < $.vakata.dnd.settings.scroll_proximity
+						wh - ( e.pageY - dt ) <
+							$.vakata.dnd.settings.scroll_proximity
 					) {
 						vakata_dnd.scroll_t = 1;
 					}
-					if ( dw > ww && e.pageX - dl < $.vakata.dnd.settings.scroll_proximity ) {
+					if (
+						dw > ww &&
+						e.pageX - dl < $.vakata.dnd.settings.scroll_proximity
+					) {
 						vakata_dnd.scroll_l = -1;
 					}
 					if (
 						dw > ww &&
-						ww - ( e.pageX - dl ) < $.vakata.dnd.settings.scroll_proximity
+						ww - ( e.pageX - dl ) <
+							$.vakata.dnd.settings.scroll_proximity
 					) {
 						vakata_dnd.scroll_l = 1;
 					}
@@ -9510,8 +10625,14 @@
 				}
 
 				if ( vakata_dnd.helper ) {
-					ht = parseInt( e.pageY + $.vakata.dnd.settings.helper_top, 10 );
-					hl = parseInt( e.pageX + $.vakata.dnd.settings.helper_left, 10 );
+					ht = parseInt(
+						e.pageY + $.vakata.dnd.settings.helper_top,
+						10
+					);
+					hl = parseInt(
+						e.pageX + $.vakata.dnd.settings.helper_left,
+						10
+					);
 					if ( dh && ht + 25 > dh ) {
 						ht = dh - 50;
 					}
@@ -9546,8 +10667,10 @@
 					e.pageX = e.originalEvent.changedTouches[ 0 ].pageX;
 					e.pageY = e.originalEvent.changedTouches[ 0 ].pageY;
 					e.target = document.elementFromPoint(
-						e.originalEvent.changedTouches[ 0 ].pageX - window.pageXOffset,
-						e.originalEvent.changedTouches[ 0 ].pageY - window.pageYOffset
+						e.originalEvent.changedTouches[ 0 ].pageX -
+							window.pageXOffset,
+						e.originalEvent.changedTouches[ 0 ].pageY -
+							window.pageYOffset
 					);
 				}
 				if ( vakata_dnd.is_drag ) {
@@ -9566,7 +10689,10 @@
 					}
 					$.vakata.dnd._trigger( 'stop', e );
 				} else {
-					if ( e.type === 'touchend' && e.target === vakata_dnd.target ) {
+					if (
+						e.type === 'touchend' &&
+						e.target === vakata_dnd.target
+					) {
 						var to = setTimeout( function () {
 							$( e.target ).trigger( 'click' );
 						}, 100 );
@@ -9616,7 +10742,12 @@
 			this._data.massload = {};
 			parent.init.call( this, el, options );
 		};
-		this._load_nodes = function ( nodes, callback, is_callback, force_reload ) {
+		this._load_nodes = function (
+			nodes,
+			callback,
+			is_callback,
+			force_reload
+		) {
 			var s = this.settings.massload,
 				toLoad = [],
 				m = this._model.data,
@@ -9627,13 +10758,17 @@
 				for ( i = 0, j = nodes.length; i < j; i++ ) {
 					if (
 						! m[ nodes[ i ] ] ||
-						( ! m[ nodes[ i ] ].state.loaded && ! m[ nodes[ i ] ].state.failed ) ||
+						( ! m[ nodes[ i ] ].state.loaded &&
+							! m[ nodes[ i ] ].state.failed ) ||
 						force_reload
 					) {
 						toLoad.push( nodes[ i ] );
 						dom = this.get_node( nodes[ i ], true );
 						if ( dom && dom.length ) {
-							dom.addClass( 'jstree-loading' ).attr( 'aria-busy', true );
+							dom.addClass( 'jstree-loading' ).attr(
+								'aria-busy',
+								true
+							);
 						}
 					}
 				}
@@ -9648,17 +10783,17 @@
 								if ( data ) {
 									for ( i in data ) {
 										if ( data.hasOwnProperty( i ) ) {
-											this._data.massload[ i ] = data[ i ];
+											this._data.massload[ i ] =
+												data[ i ];
 										}
 									}
 								}
 								for ( i = 0, j = nodes.length; i < j; i++ ) {
 									dom = this.get_node( nodes[ i ], true );
 									if ( dom && dom.length ) {
-										dom.removeClass( 'jstree-loading' ).attr(
-											'aria-busy',
-											false
-										);
+										dom.removeClass(
+											'jstree-loading'
+										).attr( 'aria-busy', false );
 									}
 								}
 								parent._load_nodes.call(
@@ -9686,17 +10821,21 @@
 									if ( data ) {
 										for ( i in data ) {
 											if ( data.hasOwnProperty( i ) ) {
-												this._data.massload[ i ] = data[ i ];
+												this._data.massload[ i ] =
+													data[ i ];
 											}
 										}
 									}
-									for ( i = 0, j = nodes.length; i < j; i++ ) {
+									for (
+										i = 0, j = nodes.length;
+										i < j;
+										i++
+									) {
 										dom = this.get_node( nodes[ i ], true );
 										if ( dom && dom.length ) {
-											dom.removeClass( 'jstree-loading' ).attr(
-												'aria-busy',
-												false
-											);
+											dom.removeClass(
+												'jstree-loading'
+											).attr( 'aria-busy', false );
 										}
 									}
 									parent._load_nodes.call(
@@ -9722,14 +10861,24 @@
 					}
 				}
 			}
-			return parent._load_nodes.call( this, nodes, callback, is_callback, force_reload );
+			return parent._load_nodes.call(
+				this,
+				nodes,
+				callback,
+				is_callback,
+				force_reload
+			);
 		};
 		this._load_node = function ( obj, callback ) {
 			var data = this._data.massload[ obj.id ],
 				rslt = null,
 				dom;
 			if ( data ) {
-				rslt = this[ typeof data === 'string' ? '_append_html_data' : '_append_json_data' ](
+				rslt = this[
+					typeof data === 'string'
+						? '_append_html_data'
+						: '_append_json_data'
+				](
 					obj,
 					typeof data === 'string'
 						? $( $.parseHTML( data ) ).filter( function () {
@@ -9742,7 +10891,10 @@
 				);
 				dom = this.get_node( obj.id, true );
 				if ( dom && dom.length ) {
-					dom.removeClass( 'jstree-loading' ).attr( 'aria-busy', false );
+					dom.removeClass( 'jstree-loading' ).attr(
+						'aria-busy',
+						false
+					);
 				}
 				delete this._data.massload[ obj.id ];
 				return rslt;
@@ -9843,21 +10995,35 @@
 								k,
 								l;
 							for ( i = 0, j = data.res.length; i < j; i++ ) {
-								if ( m[ data.res[ i ] ] && ! m[ data.res[ i ] ].state.hidden ) {
+								if (
+									m[ data.res[ i ] ] &&
+									! m[ data.res[ i ] ].state.hidden
+								) {
 									p.push( data.res[ i ] );
 									p = p.concat( m[ data.res[ i ] ].parents );
 									if ( this._data.search.smc ) {
 										for (
-											k = 0, l = m[ data.res[ i ] ].children_d.length;
+											k = 0,
+												l =
+													m[ data.res[ i ] ]
+														.children_d.length;
 											k < l;
 											k++
 										) {
 											if (
-												m[ m[ data.res[ i ] ].children_d[ k ] ] &&
-												! m[ m[ data.res[ i ] ].children_d[ k ] ].state
-													.hidden
+												m[
+													m[ data.res[ i ] ]
+														.children_d[ k ]
+												] &&
+												! m[
+													m[ data.res[ i ] ]
+														.children_d[ k ]
+												].state.hidden
 											) {
-												p.push( m[ data.res[ i ] ].children_d[ k ] );
+												p.push(
+													m[ data.res[ i ] ]
+														.children_d[ k ]
+												);
 											}
 										}
 									}
@@ -9906,7 +11072,8 @@
 				return this.clear_search();
 			}
 			inside = this.get_node( inside );
-			inside = inside && ( inside.id || inside.id === 0 ) ? inside.id : null;
+			inside =
+				inside && ( inside.id || inside.id === 0 ) ? inside.id : null;
 			str = str.toString();
 			var s = this.settings.search,
 				a = s.ajax ? s.ajax : false,
@@ -9935,7 +11102,9 @@
 								d = d.d;
 							}
 							this._load_nodes(
-								! $.vakata.is_array( d ) ? [] : $.vakata.array_unique( d ),
+								! $.vakata.is_array( d )
+									? []
+									: $.vakata.array_unique( d ),
 								function () {
 									this.search(
 										str,
@@ -9972,7 +11141,10 @@
 									reason: 'Could not load search parents',
 									data: JSON.stringify( a ),
 								};
-								this.settings.core.error.call( this, this._data.core.last_error );
+								this.settings.core.error.call(
+									this,
+									this._data.core.last_error
+								);
 							}.bind( this )
 						)
 						.done(
@@ -9981,7 +11153,9 @@
 									d = d.d;
 								}
 								this._load_nodes(
-									! $.vakata.is_array( d ) ? [] : $.vakata.array_unique( d ),
+									! $.vakata.is_array( d )
+										? []
+										: $.vakata.array_unique( d ),
 									function () {
 										this.search(
 											str,
@@ -10011,19 +11185,25 @@
 				caseSensitive: s.case_sensitive,
 				fuzzy: s.fuzzy,
 			} );
-			$.each( m[ inside ? inside : $.jstree.root ].children_d, function ( ii, i ) {
-				var v = m[ i ];
-				if (
-					v.text &&
-					! v.state.hidden &&
-					( ! s.search_leaves_only || ( v.state.loaded && v.children.length === 0 ) ) &&
-					( ( s.search_callback && s.search_callback.call( this, str, v ) ) ||
-						( ! s.search_callback && f.search( v.text ).isMatch ) )
-				) {
-					r.push( i );
-					p = p.concat( v.parents );
+			$.each(
+				m[ inside ? inside : $.jstree.root ].children_d,
+				function ( ii, i ) {
+					var v = m[ i ];
+					if (
+						v.text &&
+						! v.state.hidden &&
+						( ! s.search_leaves_only ||
+							( v.state.loaded && v.children.length === 0 ) ) &&
+						( ( s.search_callback &&
+							s.search_callback.call( this, str, v ) ) ||
+							( ! s.search_callback &&
+								f.search( v.text ).isMatch ) )
+					) {
+						r.push( i );
+						p = p.concat( v.parents );
+					}
 				}
-			} );
+			);
 			if ( r.length ) {
 				p = $.vakata.array_unique( p );
 				for ( i = 0, j = p.length; i < j; i++ ) {
@@ -10044,7 +11224,12 @@
 										? '\\3' +
 												v[ 0 ] +
 												' ' +
-												v.substr( 1 ).replace( $.jstree.idregex, '\\$&' )
+												v
+													.substr( 1 )
+													.replace(
+														$.jstree.idregex,
+														'\\$&'
+													)
 										: v.replace( $.jstree.idregex, '\\$&' );
 								} ).join( ', #' )
 						)
@@ -10056,14 +11241,22 @@
 							this.element[ 0 ].querySelectorAll(
 								'#' +
 									$.map( r, function ( v ) {
-										return '0123456789'.indexOf( v[ 0 ] ) !== -1
+										return '0123456789'.indexOf(
+											v[ 0 ]
+										) !== -1
 											? '\\3' +
 													v[ 0 ] +
 													' ' +
 													v
 														.substr( 1 )
-														.replace( $.jstree.idregex, '\\$&' )
-											: v.replace( $.jstree.idregex, '\\$&' );
+														.replace(
+															$.jstree.idregex,
+															'\\$&'
+														)
+											: v.replace(
+													$.jstree.idregex,
+													'\\$&'
+												);
 									} ).join( ', #' )
 							)
 						)
@@ -10072,7 +11265,9 @@
 						this._data.search.res.concat( r )
 					);
 				}
-				this._data.search.dom.children( '.jstree-anchor' ).addClass( 'jstree-search' );
+				this._data.search.dom
+					.children( '.jstree-anchor' )
+					.addClass( 'jstree-search' );
 			}
 			/**
 			 * triggered after search is complete
@@ -10123,12 +11318,19 @@
 									? '\\3' +
 											v[ 0 ] +
 											' ' +
-											v.substr( 1 ).replace( $.jstree.idregex, '\\$&' )
+											v
+												.substr( 1 )
+												.replace(
+													$.jstree.idregex,
+													'\\$&'
+												)
 									: v.replace( $.jstree.idregex, '\\$&' );
 							} ).join( ', #' )
 					)
 				);
-				this._data.search.dom.children( '.jstree-anchor' ).removeClass( 'jstree-search' );
+				this._data.search.dom
+					.children( '.jstree-anchor' )
+					.removeClass( 'jstree-search' );
 			}
 			this._data.search.str = '';
 			this._data.search.res = [];
@@ -10147,7 +11349,9 @@
 						if (
 							obj.childNodes[ i ] &&
 							obj.childNodes[ i ].className &&
-							obj.childNodes[ i ].className.indexOf( 'jstree-anchor' ) !== -1
+							obj.childNodes[ i ].className.indexOf(
+								'jstree-anchor'
+							) !== -1
 						) {
 							tmp = obj.childNodes[ i ];
 							break;
@@ -10192,7 +11396,8 @@
 						mask[ pattern.charAt( i ) ] = 0;
 					}
 					for ( i = 0; i < patternLen; i++ ) {
-						mask[ pattern.charAt( i ) ] |= 1 << ( patternLen - i - 1 );
+						mask[ pattern.charAt( i ) ] |=
+							1 << ( patternLen - i - 1 );
 					}
 					return mask;
 				} )();
@@ -10206,7 +11411,9 @@
 				};
 			}
 			search = function ( text ) {
-				text = options.caseSensitive ? text.toString() : text.toString().toLowerCase();
+				text = options.caseSensitive
+					? text.toString()
+					: text.toString().toLowerCase();
 				if ( pattern === text || text.indexOf( pattern ) !== -1 ) {
 					return {
 						isMatch: true,
@@ -10235,10 +11442,19 @@
 					score = 1,
 					locations = [];
 				if ( bestLoc !== -1 ) {
-					scoreThreshold = Math.min( match_bitapScore( 0, bestLoc ), scoreThreshold );
-					bestLoc = text.lastIndexOf( pattern, MATCH_LOCATION + patternLen );
+					scoreThreshold = Math.min(
+						match_bitapScore( 0, bestLoc ),
+						scoreThreshold
+					);
+					bestLoc = text.lastIndexOf(
+						pattern,
+						MATCH_LOCATION + patternLen
+					);
 					if ( bestLoc !== -1 ) {
-						scoreThreshold = Math.min( match_bitapScore( 0, bestLoc ), scoreThreshold );
+						scoreThreshold = Math.min(
+							match_bitapScore( 0, bestLoc ),
+							scoreThreshold
+						);
 					}
 				}
 				bestLoc = -1;
@@ -10246,7 +11462,10 @@
 					binMin = 0;
 					binMid = binMax;
 					while ( binMin < binMid ) {
-						if ( match_bitapScore( i, MATCH_LOCATION + binMid ) <= scoreThreshold ) {
+						if (
+							match_bitapScore( i, MATCH_LOCATION + binMid ) <=
+							scoreThreshold
+						) {
 							binMin = binMid;
 						} else {
 							binMax = binMid;
@@ -10255,7 +11474,9 @@
 					}
 					binMax = binMid;
 					start = Math.max( 1, MATCH_LOCATION - binMid + 1 );
-					finish = Math.min( MATCH_LOCATION + binMid, textLen ) + patternLen;
+					finish =
+						Math.min( MATCH_LOCATION + binMid, textLen ) +
+						patternLen;
 					rd = new Array( finish + 2 );
 					rd[ finish + 1 ] = ( 1 << i ) - 1;
 					for ( j = finish; j >= start; j-- ) {
@@ -10265,7 +11486,8 @@
 						} else {
 							rd[ j ] =
 								( ( ( rd[ j + 1 ] << 1 ) | 1 ) & charMatch ) |
-								( ( ( lastRd[ j + 1 ] | lastRd[ j ] ) << 1 ) | 1 ) |
+								( ( ( lastRd[ j + 1 ] | lastRd[ j ] ) << 1 ) |
+									1 ) |
 								lastRd[ j + 1 ];
 						}
 						if ( rd[ j ] & matchmask ) {
@@ -10275,14 +11497,20 @@
 								bestLoc = j - 1;
 								locations.push( bestLoc );
 								if ( bestLoc > MATCH_LOCATION ) {
-									start = Math.max( 1, 2 * MATCH_LOCATION - bestLoc );
+									start = Math.max(
+										1,
+										2 * MATCH_LOCATION - bestLoc
+									);
 								} else {
 									break;
 								}
 							}
 						}
 					}
-					if ( match_bitapScore( i + 1, MATCH_LOCATION ) > scoreThreshold ) {
+					if (
+						match_bitapScore( i + 1, MATCH_LOCATION ) >
+						scoreThreshold
+					) {
 						break;
 					}
 					lastRd = rd;
@@ -10336,7 +11564,10 @@
 					'rename_node.jstree create_node.jstree',
 					function ( e, data ) {
 						this.sort( data.parent || data.node.parent, false );
-						this.redraw_node( data.parent || data.node.parent, true );
+						this.redraw_node(
+							data.parent || data.node.parent,
+							true
+						);
 					}.bind( this )
 				)
 				.on(
@@ -10463,8 +11694,15 @@
 			if ( ! this.settings.state.preserve_loaded ) {
 				delete tm.core.loaded;
 			}
-			var st = { state: tm, ttl: this.settings.state.ttl, sec: +new Date() };
-			$.vakata.storage.set( this.settings.state.key, JSON.stringify( st ) );
+			var st = {
+				state: tm,
+				ttl: this.settings.state.ttl,
+				sec: +new Date(),
+			};
+			$.vakata.storage.set(
+				this.settings.state.key,
+				JSON.stringify( st )
+			);
 		};
 		/**
 		 * restore the state from the user's computer
@@ -10494,7 +11732,9 @@
 					delete k.core.loaded;
 				}
 				this.element.one( 'set_state.jstree', function ( e, data ) {
-					data.instance.trigger( 'restore_state', { state: $.extend( true, {}, k ) } );
+					data.instance.trigger( 'restore_state', {
+						state: $.extend( true, {}, k ),
+					} );
 				} );
 				this.set_state( k );
 				return true;
@@ -10570,10 +11810,13 @@
 					) {
 						for ( j in options.types[ 'default' ] ) {
 							if (
-								options.types[ 'default' ].hasOwnProperty( j ) &&
+								options.types[ 'default' ].hasOwnProperty(
+									j
+								) &&
 								options.types[ i ][ j ] === undefined
 							) {
-								options.types[ i ][ j ] = options.types[ 'default' ][ j ];
+								options.types[ i ][ j ] =
+									options.types[ 'default' ][ j ];
 							}
 						}
 					}
@@ -10615,16 +11858,25 @@
 							c = m[ dpc[ i ] ].data.jstree.type;
 						}
 						m[ dpc[ i ] ].type = c;
-						if ( m[ dpc[ i ] ].icon === true && t[ c ].icon !== undefined ) {
+						if (
+							m[ dpc[ i ] ].icon === true &&
+							t[ c ].icon !== undefined
+						) {
 							m[ dpc[ i ] ].icon = t[ c ].icon;
 						}
-						if ( t[ c ].li_attr !== undefined && typeof t[ c ].li_attr === 'object' ) {
+						if (
+							t[ c ].li_attr !== undefined &&
+							typeof t[ c ].li_attr === 'object'
+						) {
 							for ( k in t[ c ].li_attr ) {
 								if ( t[ c ].li_attr.hasOwnProperty( k ) ) {
 									if ( k === 'id' ) {
 										continue;
-									} else if ( m[ dpc[ i ] ].li_attr[ k ] === undefined ) {
-										m[ dpc[ i ] ].li_attr[ k ] = t[ c ].li_attr[ k ];
+									} else if (
+										m[ dpc[ i ] ].li_attr[ k ] === undefined
+									) {
+										m[ dpc[ i ] ].li_attr[ k ] =
+											t[ c ].li_attr[ k ];
 									} else if ( k === 'class' ) {
 										m[ dpc[ i ] ].li_attr[ 'class' ] =
 											t[ c ].li_attr[ 'class' ] +
@@ -10634,18 +11886,25 @@
 								}
 							}
 						}
-						if ( t[ c ].a_attr !== undefined && typeof t[ c ].a_attr === 'object' ) {
+						if (
+							t[ c ].a_attr !== undefined &&
+							typeof t[ c ].a_attr === 'object'
+						) {
 							for ( k in t[ c ].a_attr ) {
 								if ( t[ c ].a_attr.hasOwnProperty( k ) ) {
 									if ( k === 'id' ) {
 										continue;
-									} else if ( m[ dpc[ i ] ].a_attr[ k ] === undefined ) {
-										m[ dpc[ i ] ].a_attr[ k ] = t[ c ].a_attr[ k ];
+									} else if (
+										m[ dpc[ i ] ].a_attr[ k ] === undefined
+									) {
+										m[ dpc[ i ] ].a_attr[ k ] =
+											t[ c ].a_attr[ k ];
 									} else if (
 										k === 'href' &&
 										m[ dpc[ i ] ].a_attr[ k ] === '#'
 									) {
-										m[ dpc[ i ] ].a_attr[ 'href' ] = t[ c ].a_attr[ 'href' ];
+										m[ dpc[ i ] ].a_attr[ 'href' ] =
+											t[ c ].a_attr[ 'href' ];
 									} else if ( k === 'class' ) {
 										m[ dpc[ i ] ].a_attr[ 'class' ] =
 											t[ c ].a_attr[ 'class' ] +
@@ -10665,7 +11924,9 @@
 			var i,
 				j,
 				m = this._model.data,
-				opt = options ? $.extend( true, {}, options, { no_id: false } ) : {},
+				opt = options
+					? $.extend( true, {}, options, { no_id: false } )
+					: {},
 				tmp = parent.get_json.call( this, obj, opt, flat );
 			if ( tmp === false ) {
 				return false;
@@ -10690,7 +11951,9 @@
 				}
 			} else {
 				tmp.type =
-					( tmp.id || tmp.id === 0 ) && m[ tmp.id ] && m[ tmp.id ].type
+					( tmp.id || tmp.id === 0 ) &&
+					m[ tmp.id ] &&
+					m[ tmp.id ].type
 						? m[ tmp.id ].type
 						: 'default';
 				if ( options && options.no_id ) {
@@ -10719,11 +11982,15 @@
 			return tmp;
 		};
 		this.check = function ( chk, obj, par, pos, more ) {
-			if ( parent.check.call( this, chk, obj, par, pos, more ) === false ) {
+			if (
+				parent.check.call( this, chk, obj, par, pos, more ) === false
+			) {
 				return false;
 			}
-			obj = obj && ( obj.id || obj.id === 0 ) ? obj : this.get_node( obj );
-			par = par && ( par.id || par.id === 0 ) ? par : this.get_node( par );
+			obj =
+				obj && ( obj.id || obj.id === 0 ) ? obj : this.get_node( obj );
+			par =
+				par && ( par.id || par.id === 0 ) ? par : this.get_node( par );
 			var m =
 					obj && ( obj.id || obj.id === 0 )
 						? more && more.origin
@@ -10739,7 +12006,10 @@
 				case 'create_node':
 				case 'move_node':
 				case 'copy_node':
-					if ( chk !== 'move_node' || $.inArray( obj.id, par.children ) === -1 ) {
+					if (
+						chk !== 'move_node' ||
+						$.inArray( obj.id, par.children ) === -1
+					) {
 						tmp = this.get_rules( par );
 						if (
 							tmp.max_children !== undefined &&
@@ -10750,12 +12020,19 @@
 								error: 'check',
 								plugin: 'types',
 								id: 'types_01',
-								reason: 'max_children prevents function: ' + chk,
+								reason:
+									'max_children prevents function: ' + chk,
 								data: JSON.stringify( {
 									chk: chk,
 									pos: pos,
-									obj: obj && ( obj.id || obj.id === 0 ) ? obj.id : false,
-									par: par && ( par.id || par.id === 0 ) ? par.id : false,
+									obj:
+										obj && ( obj.id || obj.id === 0 )
+											? obj.id
+											: false,
+									par:
+										par && ( par.id || par.id === 0 )
+											? par.id
+											: false,
 								} ),
 							};
 							return false;
@@ -10763,26 +12040,43 @@
 						if (
 							tmp.valid_children !== undefined &&
 							tmp.valid_children !== -1 &&
-							$.inArray( obj.type || 'default', tmp.valid_children ) === -1
+							$.inArray(
+								obj.type || 'default',
+								tmp.valid_children
+							) === -1
 						) {
 							this._data.core.last_error = {
 								error: 'check',
 								plugin: 'types',
 								id: 'types_02',
-								reason: 'valid_children prevents function: ' + chk,
+								reason:
+									'valid_children prevents function: ' + chk,
 								data: JSON.stringify( {
 									chk: chk,
 									pos: pos,
-									obj: obj && ( obj.id || obj.id === 0 ) ? obj.id : false,
-									par: par && ( par.id || par.id === 0 ) ? par.id : false,
+									obj:
+										obj && ( obj.id || obj.id === 0 )
+											? obj.id
+											: false,
+									par:
+										par && ( par.id || par.id === 0 )
+											? par.id
+											: false,
 								} ),
 							};
 							return false;
 						}
 						if ( m && obj.children_d && obj.parents ) {
 							d = 0;
-							for ( i = 0, j = obj.children_d.length; i < j; i++ ) {
-								d = Math.max( d, m[ obj.children_d[ i ] ].parents.length );
+							for (
+								i = 0, j = obj.children_d.length;
+								i < j;
+								i++
+							) {
+								d = Math.max(
+									d,
+									m[ obj.children_d[ i ] ].parents.length
+								);
 							}
 							d = d - obj.parents.length + 1;
 						}
@@ -10799,12 +12093,19 @@
 									error: 'check',
 									plugin: 'types',
 									id: 'types_03',
-									reason: 'max_depth prevents function: ' + chk,
+									reason:
+										'max_depth prevents function: ' + chk,
 									data: JSON.stringify( {
 										chk: chk,
 										pos: pos,
-										obj: obj && ( obj.id || obj.id === 0 ) ? obj.id : false,
-										par: par && ( par.id || par.id === 0 ) ? par.id : false,
+										obj:
+											obj && ( obj.id || obj.id === 0 )
+												? obj.id
+												: false,
+										par:
+											par && ( par.id || par.id === 0 )
+												? par.id
+												: false,
 									} ),
 								};
 								return false;
@@ -10855,7 +12156,10 @@
 			return ! obj
 				? false
 				: rules
-					? $.extend( { type: obj.type }, this.settings.types[ obj.type ] )
+					? $.extend(
+							{ type: obj.type },
+							this.settings.types[ obj.type ]
+						)
 					: obj.type;
 		};
 		/**
@@ -10897,9 +12201,13 @@
 			if (
 				old_icon === true ||
 				! t[ old_type ] ||
-				( t[ old_type ].icon !== undefined && old_icon === t[ old_type ].icon )
+				( t[ old_type ].icon !== undefined &&
+					old_icon === t[ old_type ].icon )
 			) {
-				this.set_icon( obj, t[ type ].icon !== undefined ? t[ type ].icon : true );
+				this.set_icon(
+					obj,
+					t[ type ].icon !== undefined ? t[ type ].icon : true
+				);
 			}
 
 			// remove old type props
@@ -10919,7 +12227,10 @@
 							if ( d ) {
 								d.removeClass( t[ old_type ].li_attr[ k ] );
 							}
-						} else if ( m[ obj.id ].li_attr[ k ] === t[ old_type ].li_attr[ k ] ) {
+						} else if (
+							m[ obj.id ].li_attr[ k ] ===
+							t[ old_type ].li_attr[ k ]
+						) {
 							m[ obj.id ].li_attr[ k ] = null;
 							if ( d ) {
 								d.removeAttr( k );
@@ -10944,7 +12255,10 @@
 							if ( a ) {
 								a.removeClass( t[ old_type ].a_attr[ k ] );
 							}
-						} else if ( m[ obj.id ].a_attr[ k ] === t[ old_type ].a_attr[ k ] ) {
+						} else if (
+							m[ obj.id ].a_attr[ k ] ===
+							t[ old_type ].a_attr[ k ]
+						) {
 							if ( k === 'href' ) {
 								m[ obj.id ].a_attr[ k ] = '#';
 								if ( a ) {
@@ -10962,7 +12276,10 @@
 			}
 
 			// add new props
-			if ( t[ type ].li_attr !== undefined && typeof t[ type ].li_attr === 'object' ) {
+			if (
+				t[ type ].li_attr !== undefined &&
+				typeof t[ type ].li_attr === 'object'
+			) {
 				for ( k in t[ type ].li_attr ) {
 					if ( t[ type ].li_attr.hasOwnProperty( k ) ) {
 						if ( k === 'id' ) {
@@ -10978,7 +12295,9 @@
 							}
 						} else if ( k === 'class' ) {
 							m[ obj.id ].li_attr[ 'class' ] =
-								t[ type ].li_attr[ k ] + ' ' + m[ obj.id ].li_attr[ 'class' ];
+								t[ type ].li_attr[ k ] +
+								' ' +
+								m[ obj.id ].li_attr[ 'class' ];
 							if ( d ) {
 								d.addClass( t[ type ].li_attr[ k ] );
 							}
@@ -10986,7 +12305,10 @@
 					}
 				}
 			}
-			if ( t[ type ].a_attr !== undefined && typeof t[ type ].a_attr === 'object' ) {
+			if (
+				t[ type ].a_attr !== undefined &&
+				typeof t[ type ].a_attr === 'object'
+			) {
 				for ( k in t[ type ].a_attr ) {
 					if ( t[ type ].a_attr.hasOwnProperty( k ) ) {
 						if ( k === 'id' ) {
@@ -11000,14 +12322,20 @@
 									a.attr( k, t[ type ].a_attr[ k ] );
 								}
 							}
-						} else if ( k === 'href' && m[ obj.id ].a_attr[ k ] === '#' ) {
-							m[ obj.id ].a_attr[ 'href' ] = t[ type ].a_attr[ 'href' ];
+						} else if (
+							k === 'href' &&
+							m[ obj.id ].a_attr[ k ] === '#'
+						) {
+							m[ obj.id ].a_attr[ 'href' ] =
+								t[ type ].a_attr[ 'href' ];
 							if ( a ) {
 								a.attr( 'href', t[ type ].a_attr[ 'href' ] );
 							}
 						} else if ( k === 'class' ) {
 							m[ obj.id ].a_attr[ 'class' ] =
-								t[ type ].a_attr[ 'class' ] + ' ' + m[ obj.id ].a_attr[ 'class' ];
+								t[ type ].a_attr[ 'class' ] +
+								' ' +
+								m[ obj.id ].a_attr[ 'class' ];
 							if ( a ) {
 								a.addClass( t[ type ].a_attr[ k ] );
 							}
@@ -11058,11 +12386,15 @@
 
 	$.jstree.plugins.unique = function ( options, parent ) {
 		this.check = function ( chk, obj, par, pos, more ) {
-			if ( parent.check.call( this, chk, obj, par, pos, more ) === false ) {
+			if (
+				parent.check.call( this, chk, obj, par, pos, more ) === false
+			) {
 				return false;
 			}
-			obj = obj && ( obj.id || obj.id === 0 ) ? obj : this.get_node( obj );
-			par = par && ( par.id || par.id === 0 ) ? par : this.get_node( par );
+			obj =
+				obj && ( obj.id || obj.id === 0 ) ? obj : this.get_node( obj );
+			par =
+				par && ( par.id || par.id === 0 ) ? par : this.get_node( par );
 			if ( ! par || ! par.children ) {
 				return true;
 			}
@@ -11099,7 +12431,10 @@
 						t = t.toLowerCase();
 					}
 					if ( w ) {
-						t = t.replace( /^[\s\uFEFF\xA0]+|[\s\uFEFF\xA0]+$/g, '' );
+						t = t.replace(
+							/^[\s\uFEFF\xA0]+|[\s\uFEFF\xA0]+$/g,
+							''
+						);
 					}
 					i = $.inArray( n, c ) === -1 || ( obj.text && t === n );
 					if ( ! i ) {
@@ -11107,12 +12442,22 @@
 							error: 'check',
 							plugin: 'unique',
 							id: 'unique_01',
-							reason: 'Child with name ' + n + ' already exists. Preventing: ' + chk,
+							reason:
+								'Child with name ' +
+								n +
+								' already exists. Preventing: ' +
+								chk,
 							data: JSON.stringify( {
 								chk: chk,
 								pos: pos,
-								obj: obj && ( obj.id || obj.id === 0 ) ? obj.id : false,
-								par: par && ( par.id || par.id === 0 ) ? par.id : false,
+								obj:
+									obj && ( obj.id || obj.id === 0 )
+										? obj.id
+										: false,
+								par:
+									par && ( par.id || par.id === 0 )
+										? par.id
+										: false,
 							} ),
 						};
 					}
@@ -11124,12 +12469,22 @@
 							error: 'check',
 							plugin: 'unique',
 							id: 'unique_04',
-							reason: 'Child with name ' + n + ' already exists. Preventing: ' + chk,
+							reason:
+								'Child with name ' +
+								n +
+								' already exists. Preventing: ' +
+								chk,
 							data: JSON.stringify( {
 								chk: chk,
 								pos: pos,
-								obj: obj && ( obj.id || obj.id === 0 ) ? obj.id : false,
-								par: par && ( par.id || par.id === 0 ) ? par.id : false,
+								obj:
+									obj && ( obj.id || obj.id === 0 )
+										? obj.id
+										: false,
+								par:
+									par && ( par.id || par.id === 0 )
+										? par.id
+										: false,
 							} ),
 						};
 					}
@@ -11141,31 +12496,52 @@
 							error: 'check',
 							plugin: 'unique',
 							id: 'unique_02',
-							reason: 'Child with name ' + n + ' already exists. Preventing: ' + chk,
+							reason:
+								'Child with name ' +
+								n +
+								' already exists. Preventing: ' +
+								chk,
 							data: JSON.stringify( {
 								chk: chk,
 								pos: pos,
-								obj: obj && ( obj.id || obj.id === 0 ) ? obj.id : false,
-								par: par && ( par.id || par.id === 0 ) ? par.id : false,
+								obj:
+									obj && ( obj.id || obj.id === 0 )
+										? obj.id
+										: false,
+								par:
+									par && ( par.id || par.id === 0 )
+										? par.id
+										: false,
 							} ),
 						};
 					}
 					return i;
 				case 'move_node':
 					i =
-						( obj.parent === par.id && ( ! more || ! more.is_multi ) ) ||
+						( obj.parent === par.id &&
+							( ! more || ! more.is_multi ) ) ||
 						$.inArray( n, c ) === -1;
 					if ( ! i ) {
 						this._data.core.last_error = {
 							error: 'check',
 							plugin: 'unique',
 							id: 'unique_03',
-							reason: 'Child with name ' + n + ' already exists. Preventing: ' + chk,
+							reason:
+								'Child with name ' +
+								n +
+								' already exists. Preventing: ' +
+								chk,
 							data: JSON.stringify( {
 								chk: chk,
 								pos: pos,
-								obj: obj && ( obj.id || obj.id === 0 ) ? obj.id : false,
-								par: par && ( par.id || par.id === 0 ) ? par.id : false,
+								obj:
+									obj && ( obj.id || obj.id === 0 )
+										? obj.id
+										: false,
+								par:
+									par && ( par.id || par.id === 0 )
+										? par.id
+										: false,
 							} ),
 						};
 					}
@@ -11174,13 +12550,23 @@
 			return true;
 		};
 		this.create_node = function ( par, node, pos, callback, is_loaded ) {
-			if ( ! node || ( typeof node === 'object' && node.text === undefined ) ) {
+			if (
+				! node ||
+				( typeof node === 'object' && node.text === undefined )
+			) {
 				if ( par === null ) {
 					par = $.jstree.root;
 				}
 				par = this.get_node( par );
 				if ( ! par ) {
-					return parent.create_node.call( this, par, node, pos, callback, is_loaded );
+					return parent.create_node.call(
+						this,
+						par,
+						node,
+						pos,
+						callback,
+						is_loaded
+					);
 				}
 				pos = pos === undefined ? 'last' : pos;
 				if (
@@ -11188,7 +12574,14 @@
 					! is_loaded &&
 					! this.is_loaded( par )
 				) {
-					return parent.create_node.call( this, par, node, pos, callback, is_loaded );
+					return parent.create_node.call(
+						this,
+						par,
+						node,
+						pos,
+						callback,
+						is_loaded
+					);
 				}
 				if ( ! node ) {
 					node = {};
@@ -11211,7 +12604,10 @@
 						t = t.toLowerCase();
 					}
 					if ( w ) {
-						t = t.replace( /^[\s\uFEFF\xA0]+|[\s\uFEFF\xA0]+$/g, '' );
+						t = t.replace(
+							/^[\s\uFEFF\xA0]+|[\s\uFEFF\xA0]+$/g,
+							''
+						);
 					}
 					dpc.push( t );
 				}
@@ -11230,12 +12626,22 @@
 						t = t.toLowerCase();
 					}
 					if ( w ) {
-						t = t.replace( /^[\s\uFEFF\xA0]+|[\s\uFEFF\xA0]+$/g, '' );
+						t = t.replace(
+							/^[\s\uFEFF\xA0]+|[\s\uFEFF\xA0]+$/g,
+							''
+						);
 					}
 				}
 				node.text = n;
 			}
-			return parent.create_node.call( this, par, node, pos, callback, is_loaded );
+			return parent.create_node.call(
+				this,
+				par,
+				node,
+				pos,
+				callback,
+				is_loaded
+			);
 		};
 	};
 
@@ -11268,7 +12674,9 @@
 					'init.jstree loading.jstree ready.jstree',
 					function () {
 						//div.style.height = this._data.core.li_height + 'px';
-						this.get_container_ul().addClass( 'jstree-wholerow-ul' );
+						this.get_container_ul().addClass(
+							'jstree-wholerow-ul'
+						);
 					}.bind( this )
 				)
 				.on(
@@ -11311,14 +12719,19 @@
 				.on(
 					'hover_node.jstree dehover_node.jstree',
 					function ( e, data ) {
-						if ( e.type === 'hover_node' && this.is_disabled( data.node ) ) {
+						if (
+							e.type === 'hover_node' &&
+							this.is_disabled( data.node )
+						) {
 							return;
 						}
 						this.get_node( data.node, true )
 							.children( '.jstree-wholerow' )
-							[ e.type === 'hover_node' ? 'addClass' : 'removeClass' ](
-								'jstree-wholerow-hovered'
-							);
+							[
+								e.type === 'hover_node'
+									? 'addClass'
+									: 'removeClass'
+							]( 'jstree-wholerow-hovered' );
 					}.bind( this )
 				)
 				.on(
@@ -11434,7 +12847,10 @@
 				if ( $.inArray( obj.id, this._data.core.selected ) !== -1 ) {
 					tmp.className += ' jstree-wholerow-clicked';
 				}
-				if ( this._data.core.focused && this._data.core.focused === obj.id ) {
+				if (
+					this._data.core.focused &&
+					this._data.core.focused === obj.id
+				) {
 					tmp.className += ' jstree-wholerow-hovered';
 				}
 				obj.insertBefore( tmp, obj.childNodes[ 0 ] );
@@ -11450,23 +12866,36 @@
 			var c = { core: {}, plugins: [] },
 				i;
 			for ( i in $.jstree.plugins ) {
-				if ( $.jstree.plugins.hasOwnProperty( i ) && this.attributes[ i ] ) {
+				if (
+					$.jstree.plugins.hasOwnProperty( i ) &&
+					this.attributes[ i ]
+				) {
 					c.plugins.push( i );
-					if ( this.getAttribute( i ) && JSON.parse( this.getAttribute( i ) ) ) {
+					if (
+						this.getAttribute( i ) &&
+						JSON.parse( this.getAttribute( i ) )
+					) {
 						c[ i ] = JSON.parse( this.getAttribute( i ) );
 					}
 				}
 			}
 			for ( i in $.jstree.defaults.core ) {
-				if ( $.jstree.defaults.core.hasOwnProperty( i ) && this.attributes[ i ] ) {
-					c.core[ i ] = JSON.parse( this.getAttribute( i ) ) || this.getAttribute( i );
+				if (
+					$.jstree.defaults.core.hasOwnProperty( i ) &&
+					this.attributes[ i ]
+				) {
+					c.core[ i ] =
+						JSON.parse( this.getAttribute( i ) ) ||
+						this.getAttribute( i );
 				}
 			}
 			$( this ).jstree( c );
 		};
 		// proto.attributeChangedCallback = function (name, previous, value) { };
 		try {
-			window.customElements.define( 'vakata-jstree', function () {}, { prototype: proto } );
+			window.customElements.define( 'vakata-jstree', function () {}, {
+				prototype: proto,
+			} );
 		} catch ( ignore ) {}
 	}
 } );
