@@ -40,7 +40,7 @@
 		"prettier": "npm:wp-prettier@^3.9.6",
 		"rimraf": "^6.1.4",
 		"webpack": "^5.113.0",
-		"webpack-cli": "^7.3.3"
+		"webpack-cli": "^8.0.0"
 	},
 	"packageManager": "pnpm@12.26.0",
 	"engines": {
